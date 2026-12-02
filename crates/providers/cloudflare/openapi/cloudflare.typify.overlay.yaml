@@ -63,3 +63,7 @@ actions:
           minLength: 1
           pattern: ^[a-zA-Z0-9_-]+$
         uniqueItems: true
+
+  # anyOf object|string cannot be a flattened struct; keep it as arbitrary JSON.
+  - target: $.components.schemas['load-balancing_api-response-single'].allOf[1].properties.result.anyOf
+    remove: true

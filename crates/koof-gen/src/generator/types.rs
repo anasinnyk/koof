@@ -4,6 +4,7 @@ use quote::{ToTokens as _, quote};
 use serde_json::Value;
 use std::collections::BTreeSet;
 use syn::{Attribute, Expr, ExprLit, Item, Lit, Meta, Token, parse_quote, punctuated::Punctuated};
+use typify::typespace;
 
 pub struct GeneratedTypes {
     pub tokens: TokenStream,
@@ -74,10 +75,11 @@ pub fn generate_types(
     definitions.sort_by_cached_key(|(name, _)| (unqualified(name), name.clone()));
 
     let mut settings = typify::TypeSpaceSettings::default();
-    settings
-        .with_struct_builder(false)
-        .with_derive("schemars::JsonSchema".to_owned())
-        .with_derive("PartialEq".to_owned());
+    settings.map_typespace_settings(|settings| {
+        settings
+            .with_attr("#[derive(::schemars::JsonSchema)]")
+            .with_required_trait(typespace::TypespaceTrait::PartialEq)
+    });
     let mut space = typify::TypeSpace::new(&settings);
     if let Err(error) = space.add_ref_types(definitions.clone()) {
         return Err(GeneratorError::Typify(explain(
@@ -87,9 +89,16 @@ pub fn generate_types(
         )));
     }
 
-    let names = space.iter_types().map(|ty| ty.name()).collect();
+    let typespace = space
+        .to_typespace()
+        .map_err(|error| GeneratorError::Typify(error.to_string()))?;
+    let names = typespace
+        .iter_types()
+        .map(|ty| ty.name().into_owned())
+        .collect();
+    let tokens = typespace.to_codespace().into_stream();
     Ok(GeneratedTypes {
-        tokens: default_missing_nullable(space.to_stream())?,
+        tokens: default_missing_nullable(tokens)?,
         names,
     })
 }
