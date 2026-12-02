@@ -49,9 +49,26 @@ docker build --build-arg PROVIDER=cloudflare -t koof-cloudflare .
 Released images: `ghcr.io/anasinnyk/koof-<provider>:<version>` (and `latest`). A pull
 request labelled `release` publishes `<version>-alpha.pr<number>.<run>`.
 
+Binaries are built with `cargo auditable`, so the SPDX SBOM that BuildKit attaches
+to each image lists the Rust crates in it. The workflow signs the images and the
+SBOM attestations keylessly with cosign:
+
+```sh
+IMAGE=ghcr.io/anasinnyk/koof-cloudflare:<version>
+ID='^https://github.com/anasinnyk/koof/.github/workflows/images.yml@'
+cosign verify --certificate-identity-regexp "$ID" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
+AMD64=$(docker buildx imagetools inspect --raw "$IMAGE" \
+  | jq -r '.manifests[] | select(.platform.architecture == "amd64") | .digest')
+cosign verify-attestation --type spdxjson --certificate-identity-regexp "$ID" \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com "${IMAGE%:*}@$AMD64"
+```
+
 ## Release
 
 Push a tag `v<version>` matching `workspace.package.version` in `Cargo.toml`. The
 release workflow publishes `koof` and `koof-gen` to crates.io (secret
 `CARGO_REGISTRY_TOKEN`), pushes the provider images and creates the GitHub release
-with `koof-<provider>.yaml` install bundles pinned to the version.
+with `koof-<provider>.yaml` install bundles pinned to the version, plus
+`koof-<provider>-<version>-linux-<arch>.spdx.json` SBOMs and their cosign
+`.sigstore.json` bundles (`cosign verify-blob --bundle`).

@@ -60,6 +60,8 @@ jobs:
           outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ matrix.provider }}-${{ matrix.platform.arch }}
           cache-to: type=gha,mode=max,scope=${{ matrix.provider }}-${{ matrix.platform.arch }}
+          sbom: true
+          provenance: mode=max
       - env:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
@@ -80,6 +82,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     env:
       IMAGE: ghcr.io/${{ needs.prepare.outputs.owner }}/koof-${{ matrix.provider }}
       VERSION: ${{ inputs.version }}
@@ -96,7 +99,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - working-directory: digests
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - id: push
+        working-directory: digests
         run: |
           tags=(-t "$IMAGE:$VERSION")
           if [ "$LATEST" = "true" ]; then
@@ -107,4 +112,27 @@ jobs:
             sources+=("$IMAGE@sha256:$digest")
           done
           docker buildx imagetools create "${tags[@]}" "${sources[@]}"
-          echo "\`$IMAGE:$VERSION\`" >> "$GITHUB_STEP_SUMMARY"
+          digest="$(docker buildx imagetools inspect "$IMAGE:$VERSION" --format '{{ json .Manifest }}' | jq -r .digest)"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          echo "\`$IMAGE:$VERSION\` (\`$digest\`)" >> "$GITHUB_STEP_SUMMARY"
+      - env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+          PROVIDER: ${{ matrix.provider }}
+        run: |
+          cosign sign --yes "$IMAGE@$DIGEST"
+          mkdir sbom
+          docker buildx imagetools inspect --raw "$IMAGE@$DIGEST" \
+            | jq -r '.manifests[] | select(.platform.os == "linux") | "\(.platform.architecture) \(.digest)"' \
+            | while read -r arch digest; do
+                file="sbom/koof-$PROVIDER-$VERSION-linux-$arch.spdx.json"
+                docker buildx imagetools inspect "$IMAGE@$DIGEST" \
+                  --format "{{ json (index .SBOM \"linux/$arch\").SPDX }}" > "$file"
+                jq -e 'any(.packages[].externalRefs[]?; .referenceLocator | startswith("pkg:cargo/"))' "$file" > /dev/null \
+                  || { echo "$file lists no Rust crates" >&2; exit 1; }
+                cosign sign --yes "$IMAGE@$digest"
+                cosign attest --yes --type spdxjson --predicate "$file" "$IMAGE@$digest"
+              done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbom-${{ matrix.provider }}
+          path: sbom/*
