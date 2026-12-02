@@ -484,7 +484,7 @@ async fn create_external<R: ManagedResource>(
 ) -> Result<Action, ReconcileError> {
     refuse_while_create_pending(resource)?;
     let state = CreateState::of(resource);
-    if state.recently_succeeded(jiff::Timestamp::now()) {
+    if state.recently_succeeded(k8s_openapi::jiff::Timestamp::now()) {
         tracing::debug!("created recently and not visible yet; waiting");
         set_conditions(
             context,

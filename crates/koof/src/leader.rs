@@ -237,7 +237,7 @@ impl LeaderElector {
 }
 
 fn now() -> MicroTime {
-    MicroTime(jiff::Timestamp::now())
+    MicroTime(k8s_openapi::jiff::Timestamp::now())
 }
 
 enum Outcome {
