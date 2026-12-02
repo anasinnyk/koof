@@ -9,14 +9,8 @@
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateRequest {
     ///The saved end time for this dashboard.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -56,14 +50,8 @@ pub struct DashboardCreateRequest {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateRequestPermissions {
     ///Whether the dashboard is editable by everyone.
     pub is_editable_by_everyone: bool,
@@ -72,17 +60,8 @@ pub struct DashboardCreateRequestPermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///The user defined title for this dashboard.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct DashboardCreateRequestTitle(::std::string::String);
 impl ::std::ops::Deref for DashboardCreateRequestTitle {
@@ -101,10 +80,7 @@ impl ::std::str::FromStr for DashboardCreateRequestTitle {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for DashboardCreateRequestTitle {
@@ -112,7 +88,10 @@ impl ::std::convert::TryFrom<&str> for DashboardCreateRequestTitle {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for DashboardCreateRequestTitle {
@@ -120,7 +99,7 @@ impl ::std::convert::TryFrom<::std::string::String> for DashboardCreateRequestTi
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestTitle {
@@ -128,8 +107,9 @@ impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestTitle {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -138,15 +118,8 @@ impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestTitle {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardCreateRequestWidgetsItem {
     #[doc = "* `auto`\n* `dataMin`"]
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -182,6 +155,7 @@ pub struct DashboardCreateRequestWidgetsItem {
     pub widget_type: ::std::option::Option<DashboardCreateRequestWidgetsItemWidgetType>,
 }
 #[doc = "* `auto`\n* `dataMin`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -192,8 +166,7 @@ pub struct DashboardCreateRequestWidgetsItem {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardCreateRequestWidgetsItemAxisRange {
     #[serde(rename = "auto")]
@@ -239,6 +212,7 @@ for DashboardCreateRequestWidgetsItemAxisRange {
     }
 }
 #[doc = "* `line`\n* `area`\n* `bar`\n* `table`\n* `big_number`\n* `details`\n* `categorical_bar`\n* `wheel`\n* `rage_and_dead_clicks`\n* `server_tree`\n* `text`\n* `agents_traces_table`\n* `heatmap`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -249,8 +223,7 @@ for DashboardCreateRequestWidgetsItemAxisRange {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardCreateRequestWidgetsItemDisplayType {
     #[serde(rename = "line")]
@@ -340,17 +313,8 @@ for DashboardCreateRequestWidgetsItemDisplayType {
     }
 }
 ///`DashboardCreateRequestWidgetsItemInterval`
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct DashboardCreateRequestWidgetsItemInterval(::std::string::String);
 impl ::std::ops::Deref for DashboardCreateRequestWidgetsItemInterval {
@@ -370,10 +334,7 @@ impl ::std::str::FromStr for DashboardCreateRequestWidgetsItemInterval {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 10usize {
-            return Err("longer than 10 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for DashboardCreateRequestWidgetsItemInterval {
@@ -381,7 +342,10 @@ impl ::std::convert::TryFrom<&str> for DashboardCreateRequestWidgetsItemInterval
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 10usize {
+            return Err("longer than 10 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -390,7 +354,7 @@ for DashboardCreateRequestWidgetsItemInterval {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestWidgetsItemInterval {
@@ -398,8 +362,9 @@ impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestWidgetsItemInterva
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -409,14 +374,8 @@ impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestWidgetsItemInterva
 
 The dashboard uses a 6-column grid. Required keys: x, y, w, h.
 Constraints: x (0-5), y (>= 0), w (1-6), h (>= 1), and x + w <= 6.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateRequestWidgetsItemLayout {
     ///Height in grid rows.
     pub h: ::std::num::NonZeroU64,
@@ -428,6 +387,7 @@ pub struct DashboardCreateRequestWidgetsItemLayout {
     pub y: u64,
 }
 #[doc = "* `default`\n* `breakdown`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -438,8 +398,7 @@ pub struct DashboardCreateRequestWidgetsItemLayout {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardCreateRequestWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -487,15 +446,8 @@ for DashboardCreateRequestWidgetsItemLegendType {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardCreateRequestWidgetsItemQueriesItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub aggregates: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
@@ -531,14 +483,8 @@ pub struct DashboardCreateRequestWidgetsItemQueriesItem {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateRequestWidgetsItemQueriesItemLinkedDashboardsItem {
     pub dashboard_id: ::std::string::String,
     pub field: ::std::string::String,
@@ -546,15 +492,8 @@ pub struct DashboardCreateRequestWidgetsItemQueriesItemLinkedDashboardsItem {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardCreateRequestWidgetsItemQueriesItemOnDemandExtraction {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub enabled: ::std::option::Option<bool>,
@@ -562,17 +501,8 @@ pub struct DashboardCreateRequestWidgetsItemQueriesItemOnDemandExtraction {
     pub extraction_state: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardCreateRequestWidgetsItemTitle`
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct DashboardCreateRequestWidgetsItemTitle(::std::string::String);
 impl ::std::ops::Deref for DashboardCreateRequestWidgetsItemTitle {
@@ -592,10 +522,7 @@ impl ::std::str::FromStr for DashboardCreateRequestWidgetsItemTitle {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for DashboardCreateRequestWidgetsItemTitle {
@@ -603,7 +530,10 @@ impl ::std::convert::TryFrom<&str> for DashboardCreateRequestWidgetsItemTitle {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -612,7 +542,7 @@ for DashboardCreateRequestWidgetsItemTitle {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestWidgetsItemTitle {
@@ -620,14 +550,16 @@ impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestWidgetsItemTitle {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 #[doc = "* `discover`\n* `issue`\n* `metrics`\n* `error-events`\n* `transaction-like`\n* `spans`\n* `logs`\n* `tracemetrics`\n* `preprod-app-size`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -638,8 +570,7 @@ impl<'de> ::serde::Deserialize<'de> for DashboardCreateRequestWidgetsItemTitle {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardCreateRequestWidgetsItemWidgetType {
     #[serde(rename = "discover")]
@@ -713,14 +644,8 @@ for DashboardCreateRequestWidgetsItemWidgetType {
     }
 }
 ///`DashboardCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponse {
     #[serde(rename = "createdBy", default)]
     pub created_by: ::std::option::Option<DashboardCreateResponseCreatedBy>,
@@ -751,14 +676,8 @@ pub struct DashboardCreateResponse {
     pub widgets: ::std::vec::Vec<DashboardCreateResponseWidgetsItem>,
 }
 ///`DashboardCreateResponseCreatedBy`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseCreatedBy {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub authenticators: ::std::vec::Vec<::serde_json::Value>,
@@ -800,15 +719,8 @@ pub struct DashboardCreateResponseCreatedBy {
     pub username: ::std::string::String,
 }
 ///`DashboardCreateResponseCreatedByAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardCreateResponseCreatedByAvatar {
     #[serde(
         rename = "avatarType",
@@ -827,28 +739,16 @@ pub struct DashboardCreateResponseCreatedByAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardCreateResponseCreatedByEmailsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseCreatedByEmailsItem {
     pub email: ::std::string::String,
     pub id: ::std::string::String,
     pub is_verified: bool,
 }
 ///`DashboardCreateResponseCreatedByIdentitiesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseCreatedByIdentitiesItem {
     #[serde(rename = "dateSynced")]
     pub date_synced: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -860,41 +760,22 @@ pub struct DashboardCreateResponseCreatedByIdentitiesItem {
     pub provider: DashboardCreateResponseCreatedByIdentitiesItemProvider,
 }
 ///`DashboardCreateResponseCreatedByIdentitiesItemOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseCreatedByIdentitiesItemOrganization {
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`DashboardCreateResponseCreatedByIdentitiesItemProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseCreatedByIdentitiesItemProvider {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`DashboardCreateResponseFilters`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardCreateResponseFilters {
     #[serde(
         rename = "globalFilter",
@@ -914,14 +795,8 @@ pub struct DashboardCreateResponseFilters {
     pub release_id: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardCreateResponsePermissions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponsePermissions {
     #[serde(rename = "isEditableByEveryone")]
     pub is_editable_by_everyone: bool,
@@ -929,14 +804,8 @@ pub struct DashboardCreateResponsePermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///`DashboardCreateResponseWidgetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseWidgetsItem {
     #[serde(rename = "axisRange", default)]
     pub axis_range: ::std::option::Option<::std::string::String>,
@@ -974,14 +843,8 @@ pub struct DashboardCreateResponseWidgetsItem {
     pub widget_type: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardCreateResponseWidgetsItemChangedReasonItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseWidgetsItemChangedReasonItem {
     #[serde(default)]
     pub equations: ::std::option::Option<
@@ -1001,14 +864,8 @@ pub struct DashboardCreateResponseWidgetsItemChangedReasonItem {
     pub selected_columns: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardCreateResponseWidgetsItemChangedReasonItemEquationsItemValue`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum DashboardCreateResponseWidgetsItemChangedReasonItemEquationsItemValue {
     String(::std::string::String),
@@ -1021,6 +878,7 @@ for DashboardCreateResponseWidgetsItemChangedReasonItemEquationsItemValue {
     }
 }
 ///`DashboardCreateResponseWidgetsItemLegendType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -1031,8 +889,7 @@ for DashboardCreateResponseWidgetsItemChangedReasonItemEquationsItemValue {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardCreateResponseWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -1078,14 +935,8 @@ for DashboardCreateResponseWidgetsItemLegendType {
     }
 }
 ///`DashboardCreateResponseWidgetsItemQueriesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseWidgetsItemQueriesItem {
     pub aggregates: ::std::vec::Vec<::std::string::String>,
     pub columns: ::std::vec::Vec<::std::string::String>,
@@ -1112,28 +963,16 @@ pub struct DashboardCreateResponseWidgetsItemQueriesItem {
     pub widget_id: ::std::string::String,
 }
 ///`DashboardCreateResponseWidgetsItemQueriesItemLinkedDashboardsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseWidgetsItemQueriesItemLinkedDashboardsItem {
     #[serde(rename = "dashboardId")]
     pub dashboard_id: i64,
     pub field: ::std::string::String,
 }
 ///`DashboardCreateResponseWidgetsItemQueriesItemOnDemandItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseWidgetsItemQueriesItemOnDemandItem {
     #[serde(rename = "dashboardWidgetQueryId")]
     pub dashboard_widget_query_id: i64,
@@ -1142,14 +981,8 @@ pub struct DashboardCreateResponseWidgetsItemQueriesItemOnDemandItem {
     pub extraction_state: ::std::string::String,
 }
 ///`DashboardCreateResponseWidgetsItemThresholds`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardCreateResponseWidgetsItemThresholds {
     pub max_values: ::std::collections::HashMap<::std::string::String, i64>,
     #[serde(
@@ -1165,14 +998,8 @@ pub struct DashboardCreateResponseWidgetsItemThresholds {
     pub unit: ::std::string::String,
 }
 ///`DashboardObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponse {
     #[serde(rename = "createdBy", default)]
     pub created_by: ::std::option::Option<DashboardObserveResponseCreatedBy>,
@@ -1203,14 +1030,8 @@ pub struct DashboardObserveResponse {
     pub widgets: ::std::vec::Vec<DashboardObserveResponseWidgetsItem>,
 }
 ///`DashboardObserveResponseCreatedBy`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseCreatedBy {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub authenticators: ::std::vec::Vec<::serde_json::Value>,
@@ -1252,15 +1073,8 @@ pub struct DashboardObserveResponseCreatedBy {
     pub username: ::std::string::String,
 }
 ///`DashboardObserveResponseCreatedByAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardObserveResponseCreatedByAvatar {
     #[serde(
         rename = "avatarType",
@@ -1279,28 +1093,16 @@ pub struct DashboardObserveResponseCreatedByAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardObserveResponseCreatedByEmailsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseCreatedByEmailsItem {
     pub email: ::std::string::String,
     pub id: ::std::string::String,
     pub is_verified: bool,
 }
 ///`DashboardObserveResponseCreatedByIdentitiesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseCreatedByIdentitiesItem {
     #[serde(rename = "dateSynced")]
     pub date_synced: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -1312,41 +1114,22 @@ pub struct DashboardObserveResponseCreatedByIdentitiesItem {
     pub provider: DashboardObserveResponseCreatedByIdentitiesItemProvider,
 }
 ///`DashboardObserveResponseCreatedByIdentitiesItemOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseCreatedByIdentitiesItemOrganization {
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`DashboardObserveResponseCreatedByIdentitiesItemProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseCreatedByIdentitiesItemProvider {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`DashboardObserveResponseFilters`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardObserveResponseFilters {
     #[serde(
         rename = "globalFilter",
@@ -1366,14 +1149,8 @@ pub struct DashboardObserveResponseFilters {
     pub release_id: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardObserveResponsePermissions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponsePermissions {
     #[serde(rename = "isEditableByEveryone")]
     pub is_editable_by_everyone: bool,
@@ -1381,14 +1158,8 @@ pub struct DashboardObserveResponsePermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///`DashboardObserveResponseWidgetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseWidgetsItem {
     #[serde(rename = "axisRange", default)]
     pub axis_range: ::std::option::Option<::std::string::String>,
@@ -1428,14 +1199,8 @@ pub struct DashboardObserveResponseWidgetsItem {
     pub widget_type: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardObserveResponseWidgetsItemChangedReasonItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseWidgetsItemChangedReasonItem {
     #[serde(default)]
     pub equations: ::std::option::Option<
@@ -1455,14 +1220,8 @@ pub struct DashboardObserveResponseWidgetsItemChangedReasonItem {
     pub selected_columns: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardObserveResponseWidgetsItemChangedReasonItemEquationsItemValue`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum DashboardObserveResponseWidgetsItemChangedReasonItemEquationsItemValue {
     String(::std::string::String),
@@ -1475,6 +1234,7 @@ for DashboardObserveResponseWidgetsItemChangedReasonItemEquationsItemValue {
     }
 }
 ///`DashboardObserveResponseWidgetsItemLegendType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -1485,8 +1245,7 @@ for DashboardObserveResponseWidgetsItemChangedReasonItemEquationsItemValue {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardObserveResponseWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -1532,14 +1291,8 @@ for DashboardObserveResponseWidgetsItemLegendType {
     }
 }
 ///`DashboardObserveResponseWidgetsItemQueriesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseWidgetsItemQueriesItem {
     pub aggregates: ::std::vec::Vec<::std::string::String>,
     pub columns: ::std::vec::Vec<::std::string::String>,
@@ -1566,28 +1319,16 @@ pub struct DashboardObserveResponseWidgetsItemQueriesItem {
     pub widget_id: ::std::string::String,
 }
 ///`DashboardObserveResponseWidgetsItemQueriesItemLinkedDashboardsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseWidgetsItemQueriesItemLinkedDashboardsItem {
     #[serde(rename = "dashboardId")]
     pub dashboard_id: i64,
     pub field: ::std::string::String,
 }
 ///`DashboardObserveResponseWidgetsItemQueriesItemOnDemandItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseWidgetsItemQueriesItemOnDemandItem {
     #[serde(rename = "dashboardWidgetQueryId")]
     pub dashboard_widget_query_id: i64,
@@ -1596,14 +1337,8 @@ pub struct DashboardObserveResponseWidgetsItemQueriesItemOnDemandItem {
     pub extraction_state: ::std::string::String,
 }
 ///`DashboardObserveResponseWidgetsItemThresholds`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardObserveResponseWidgetsItemThresholds {
     pub max_values: ::std::collections::HashMap<::std::string::String, i64>,
     #[serde(
@@ -1621,15 +1356,8 @@ pub struct DashboardObserveResponseWidgetsItemThresholds {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardUpdateRequest {
     ///The saved end time for this dashboard.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -1667,14 +1395,8 @@ pub struct DashboardUpdateRequest {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateRequestPermissions {
     ///Whether the dashboard is editable by everyone.
     pub is_editable_by_everyone: bool,
@@ -1683,17 +1405,8 @@ pub struct DashboardUpdateRequestPermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///The user-defined dashboard title.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct DashboardUpdateRequestTitle(::std::string::String);
 impl ::std::ops::Deref for DashboardUpdateRequestTitle {
@@ -1712,10 +1425,7 @@ impl ::std::str::FromStr for DashboardUpdateRequestTitle {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for DashboardUpdateRequestTitle {
@@ -1723,7 +1433,10 @@ impl ::std::convert::TryFrom<&str> for DashboardUpdateRequestTitle {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for DashboardUpdateRequestTitle {
@@ -1731,7 +1444,7 @@ impl ::std::convert::TryFrom<::std::string::String> for DashboardUpdateRequestTi
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestTitle {
@@ -1739,8 +1452,9 @@ impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestTitle {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -1749,15 +1463,8 @@ impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestTitle {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardUpdateRequestWidgetsItem {
     #[doc = "* `auto`\n* `dataMin`"]
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -1793,6 +1500,7 @@ pub struct DashboardUpdateRequestWidgetsItem {
     pub widget_type: ::std::option::Option<DashboardUpdateRequestWidgetsItemWidgetType>,
 }
 #[doc = "* `auto`\n* `dataMin`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -1803,8 +1511,7 @@ pub struct DashboardUpdateRequestWidgetsItem {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardUpdateRequestWidgetsItemAxisRange {
     #[serde(rename = "auto")]
@@ -1850,6 +1557,7 @@ for DashboardUpdateRequestWidgetsItemAxisRange {
     }
 }
 #[doc = "* `line`\n* `area`\n* `bar`\n* `table`\n* `big_number`\n* `details`\n* `categorical_bar`\n* `wheel`\n* `rage_and_dead_clicks`\n* `server_tree`\n* `text`\n* `agents_traces_table`\n* `heatmap`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -1860,8 +1568,7 @@ for DashboardUpdateRequestWidgetsItemAxisRange {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardUpdateRequestWidgetsItemDisplayType {
     #[serde(rename = "line")]
@@ -1951,17 +1658,8 @@ for DashboardUpdateRequestWidgetsItemDisplayType {
     }
 }
 ///`DashboardUpdateRequestWidgetsItemInterval`
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct DashboardUpdateRequestWidgetsItemInterval(::std::string::String);
 impl ::std::ops::Deref for DashboardUpdateRequestWidgetsItemInterval {
@@ -1981,10 +1679,7 @@ impl ::std::str::FromStr for DashboardUpdateRequestWidgetsItemInterval {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 10usize {
-            return Err("longer than 10 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for DashboardUpdateRequestWidgetsItemInterval {
@@ -1992,7 +1687,10 @@ impl ::std::convert::TryFrom<&str> for DashboardUpdateRequestWidgetsItemInterval
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 10usize {
+            return Err("longer than 10 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -2001,7 +1699,7 @@ for DashboardUpdateRequestWidgetsItemInterval {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestWidgetsItemInterval {
@@ -2009,8 +1707,9 @@ impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestWidgetsItemInterva
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -2020,14 +1719,8 @@ impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestWidgetsItemInterva
 
 The dashboard uses a 6-column grid. Required keys: x, y, w, h, minH.
 Constraints: x (0-5), y (>= 0), w (1-6), h (>= 1), minH (>= 1), and x + w <= 6.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateRequestWidgetsItemLayout {
     ///Height in grid rows.
     pub h: ::std::num::NonZeroU64,
@@ -2041,6 +1734,7 @@ pub struct DashboardUpdateRequestWidgetsItemLayout {
     pub y: u64,
 }
 #[doc = "* `default`\n* `breakdown`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -2051,8 +1745,7 @@ pub struct DashboardUpdateRequestWidgetsItemLayout {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardUpdateRequestWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -2100,15 +1793,8 @@ for DashboardUpdateRequestWidgetsItemLegendType {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardUpdateRequestWidgetsItemQueriesItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub aggregates: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
@@ -2144,14 +1830,8 @@ pub struct DashboardUpdateRequestWidgetsItemQueriesItem {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateRequestWidgetsItemQueriesItemLinkedDashboardsItem {
     pub dashboard_id: ::std::string::String,
     pub field: ::std::string::String,
@@ -2159,15 +1839,8 @@ pub struct DashboardUpdateRequestWidgetsItemQueriesItemLinkedDashboardsItem {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardUpdateRequestWidgetsItemQueriesItemOnDemandExtraction {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub enabled: ::std::option::Option<bool>,
@@ -2175,17 +1848,8 @@ pub struct DashboardUpdateRequestWidgetsItemQueriesItemOnDemandExtraction {
     pub extraction_state: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardUpdateRequestWidgetsItemTitle`
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct DashboardUpdateRequestWidgetsItemTitle(::std::string::String);
 impl ::std::ops::Deref for DashboardUpdateRequestWidgetsItemTitle {
@@ -2205,10 +1869,7 @@ impl ::std::str::FromStr for DashboardUpdateRequestWidgetsItemTitle {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for DashboardUpdateRequestWidgetsItemTitle {
@@ -2216,7 +1877,10 @@ impl ::std::convert::TryFrom<&str> for DashboardUpdateRequestWidgetsItemTitle {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -2225,7 +1889,7 @@ for DashboardUpdateRequestWidgetsItemTitle {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestWidgetsItemTitle {
@@ -2233,14 +1897,16 @@ impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestWidgetsItemTitle {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 #[doc = "* `discover`\n* `issue`\n* `metrics`\n* `error-events`\n* `transaction-like`\n* `spans`\n* `logs`\n* `tracemetrics`\n* `preprod-app-size`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -2251,8 +1917,7 @@ impl<'de> ::serde::Deserialize<'de> for DashboardUpdateRequestWidgetsItemTitle {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardUpdateRequestWidgetsItemWidgetType {
     #[serde(rename = "discover")]
@@ -2326,14 +1991,8 @@ for DashboardUpdateRequestWidgetsItemWidgetType {
     }
 }
 ///`DashboardUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponse {
     #[serde(rename = "createdBy", default)]
     pub created_by: ::std::option::Option<DashboardUpdateResponseCreatedBy>,
@@ -2364,14 +2023,8 @@ pub struct DashboardUpdateResponse {
     pub widgets: ::std::vec::Vec<DashboardUpdateResponseWidgetsItem>,
 }
 ///`DashboardUpdateResponseCreatedBy`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseCreatedBy {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub authenticators: ::std::vec::Vec<::serde_json::Value>,
@@ -2413,15 +2066,8 @@ pub struct DashboardUpdateResponseCreatedBy {
     pub username: ::std::string::String,
 }
 ///`DashboardUpdateResponseCreatedByAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardUpdateResponseCreatedByAvatar {
     #[serde(
         rename = "avatarType",
@@ -2440,28 +2086,16 @@ pub struct DashboardUpdateResponseCreatedByAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardUpdateResponseCreatedByEmailsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseCreatedByEmailsItem {
     pub email: ::std::string::String,
     pub id: ::std::string::String,
     pub is_verified: bool,
 }
 ///`DashboardUpdateResponseCreatedByIdentitiesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseCreatedByIdentitiesItem {
     #[serde(rename = "dateSynced")]
     pub date_synced: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -2473,41 +2107,22 @@ pub struct DashboardUpdateResponseCreatedByIdentitiesItem {
     pub provider: DashboardUpdateResponseCreatedByIdentitiesItemProvider,
 }
 ///`DashboardUpdateResponseCreatedByIdentitiesItemOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseCreatedByIdentitiesItemOrganization {
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`DashboardUpdateResponseCreatedByIdentitiesItemProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseCreatedByIdentitiesItemProvider {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`DashboardUpdateResponseFilters`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct DashboardUpdateResponseFilters {
     #[serde(
         rename = "globalFilter",
@@ -2527,14 +2142,8 @@ pub struct DashboardUpdateResponseFilters {
     pub release_id: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardUpdateResponsePermissions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponsePermissions {
     #[serde(rename = "isEditableByEveryone")]
     pub is_editable_by_everyone: bool,
@@ -2542,14 +2151,8 @@ pub struct DashboardUpdateResponsePermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///`DashboardUpdateResponseWidgetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseWidgetsItem {
     #[serde(rename = "axisRange", default)]
     pub axis_range: ::std::option::Option<::std::string::String>,
@@ -2587,14 +2190,8 @@ pub struct DashboardUpdateResponseWidgetsItem {
     pub widget_type: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardUpdateResponseWidgetsItemChangedReasonItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseWidgetsItemChangedReasonItem {
     #[serde(default)]
     pub equations: ::std::option::Option<
@@ -2614,14 +2211,8 @@ pub struct DashboardUpdateResponseWidgetsItemChangedReasonItem {
     pub selected_columns: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardUpdateResponseWidgetsItemChangedReasonItemEquationsItemValue`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum DashboardUpdateResponseWidgetsItemChangedReasonItemEquationsItemValue {
     String(::std::string::String),
@@ -2634,6 +2225,7 @@ for DashboardUpdateResponseWidgetsItemChangedReasonItemEquationsItemValue {
     }
 }
 ///`DashboardUpdateResponseWidgetsItemLegendType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -2644,8 +2236,7 @@ for DashboardUpdateResponseWidgetsItemChangedReasonItemEquationsItemValue {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum DashboardUpdateResponseWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -2691,14 +2282,8 @@ for DashboardUpdateResponseWidgetsItemLegendType {
     }
 }
 ///`DashboardUpdateResponseWidgetsItemQueriesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseWidgetsItemQueriesItem {
     pub aggregates: ::std::vec::Vec<::std::string::String>,
     pub columns: ::std::vec::Vec<::std::string::String>,
@@ -2725,28 +2310,16 @@ pub struct DashboardUpdateResponseWidgetsItemQueriesItem {
     pub widget_id: ::std::string::String,
 }
 ///`DashboardUpdateResponseWidgetsItemQueriesItemLinkedDashboardsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseWidgetsItemQueriesItemLinkedDashboardsItem {
     #[serde(rename = "dashboardId")]
     pub dashboard_id: i64,
     pub field: ::std::string::String,
 }
 ///`DashboardUpdateResponseWidgetsItemQueriesItemOnDemandItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseWidgetsItemQueriesItemOnDemandItem {
     #[serde(rename = "dashboardWidgetQueryId")]
     pub dashboard_widget_query_id: i64,
@@ -2755,14 +2328,8 @@ pub struct DashboardUpdateResponseWidgetsItemQueriesItemOnDemandItem {
     pub extraction_state: ::std::string::String,
 }
 ///`DashboardUpdateResponseWidgetsItemThresholds`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct DashboardUpdateResponseWidgetsItemThresholds {
     pub max_values: ::std::collections::HashMap<::std::string::String, i64>,
     #[serde(
@@ -2780,14 +2347,8 @@ pub struct DashboardUpdateResponseWidgetsItemThresholds {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateRequest {
     ///Alert rule configuration created alongside the monitor.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -2815,14 +2376,8 @@ pub struct MonitorCreateRequest {
     pub status: MonitorCreateRequestStatus,
 }
 ///`MonitorCreateRequestAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateRequestAlertRule {
     ///Name of the environment
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -2831,17 +2386,8 @@ pub struct MonitorCreateRequestAlertRule {
     pub targets: ::std::vec::Vec<MonitorCreateRequestAlertRuleTargetsItem>,
 }
 ///Name of the environment
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct MonitorCreateRequestAlertRuleEnvironment(::std::string::String);
 impl ::std::ops::Deref for MonitorCreateRequestAlertRuleEnvironment {
@@ -2861,10 +2407,7 @@ impl ::std::str::FromStr for MonitorCreateRequestAlertRuleEnvironment {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for MonitorCreateRequestAlertRuleEnvironment {
@@ -2872,7 +2415,10 @@ impl ::std::convert::TryFrom<&str> for MonitorCreateRequestAlertRuleEnvironment 
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -2881,7 +2427,7 @@ for MonitorCreateRequestAlertRuleEnvironment {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestAlertRuleEnvironment {
@@ -2889,22 +2435,17 @@ impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestAlertRuleEnvironment
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`MonitorCreateRequestAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateRequestAlertRuleTargetsItem {
     ///ID of target object
     pub target_identifier: i64,
@@ -2912,14 +2453,8 @@ pub struct MonitorCreateRequestAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorCreateRequestConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateRequestConfig {
     ///How long (in minutes) after the expected checkin time will we wait until we consider the checkin to have been missed.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -3548,6 +3083,7 @@ pub struct MonitorCreateRequestConfig {
 
 * `crontab`
 * `interval`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -3558,8 +3094,7 @@ pub struct MonitorCreateRequestConfig {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorCreateRequestConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -3605,17 +3140,8 @@ for MonitorCreateRequestConfigScheduleType {
     }
 }
 ///Name of the monitor. Used for notifications. If not set the slug will be derived from your monitor name.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct MonitorCreateRequestName(::std::string::String);
 impl ::std::ops::Deref for MonitorCreateRequestName {
@@ -3634,10 +3160,7 @@ impl ::std::str::FromStr for MonitorCreateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 128usize {
-            return Err("longer than 128 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for MonitorCreateRequestName {
@@ -3645,7 +3168,10 @@ impl ::std::convert::TryFrom<&str> for MonitorCreateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 128usize {
+            return Err("longer than 128 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for MonitorCreateRequestName {
@@ -3653,7 +3179,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorCreateRequestName
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestName {
@@ -3661,25 +3187,17 @@ impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Uniquely identifies your monitor within your organization. Changing this slug will require updates to any instrumented check-in calls.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct MonitorCreateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for MonitorCreateRequestSlug {
@@ -3698,15 +3216,7 @@ impl ::std::str::FromStr for MonitorCreateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for MonitorCreateRequestSlug {
@@ -3714,7 +3224,15 @@ impl ::std::convert::TryFrom<&str> for MonitorCreateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for MonitorCreateRequestSlug {
@@ -3722,7 +3240,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorCreateRequestSlug
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestSlug {
@@ -3730,8 +3248,9 @@ impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -3741,6 +3260,7 @@ impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestSlug {
 
 * `active`
 * `disabled`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -3751,8 +3271,7 @@ impl<'de> ::serde::Deserialize<'de> for MonitorCreateRequestSlug {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorCreateRequestStatus {
     #[serde(rename = "active")]
@@ -3802,14 +3321,8 @@ impl ::std::default::Default for MonitorCreateRequestStatus {
     }
 }
 ///`MonitorCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponse {
     #[serde(
         rename = "alertRule",
@@ -3832,27 +3345,15 @@ pub struct MonitorCreateResponse {
     pub status: ::std::string::String,
 }
 ///`MonitorCreateResponseAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseAlertRule {
     pub environment: ::std::string::String,
     pub targets: ::std::vec::Vec<MonitorCreateResponseAlertRuleTargetsItem>,
 }
 ///`MonitorCreateResponseAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseAlertRuleTargetsItem {
     #[serde(rename = "targetIdentifier")]
     pub target_identifier: i64,
@@ -3860,14 +3361,8 @@ pub struct MonitorCreateResponseAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorCreateResponseConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseConfig {
     #[serde(default)]
     pub alert_rule_id: ::std::option::Option<i64>,
@@ -3885,14 +3380,8 @@ pub struct MonitorCreateResponseConfig {
     pub timezone: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorCreateResponseConfigSchedule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum MonitorCreateResponseConfigSchedule {
     String(::std::string::String),
@@ -3904,6 +3393,7 @@ impl ::std::convert::From<::std::vec::Vec<i64>> for MonitorCreateResponseConfigS
     }
 }
 ///`MonitorCreateResponseConfigScheduleType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -3914,8 +3404,7 @@ impl ::std::convert::From<::std::vec::Vec<i64>> for MonitorCreateResponseConfigS
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorCreateResponseConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -3961,14 +3450,8 @@ for MonitorCreateResponseConfigScheduleType {
     }
 }
 ///`MonitorCreateResponseEnvironments`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseEnvironments {
     #[serde(rename = "activeIncident", default)]
     pub active_incident: ::std::option::Option<
@@ -3988,14 +3471,8 @@ pub struct MonitorCreateResponseEnvironments {
     pub status: ::std::string::String,
 }
 ///`MonitorCreateResponseEnvironmentsActiveIncident`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseEnvironmentsActiveIncident {
     #[serde(rename = "brokenNotice", default)]
     pub broken_notice: ::std::option::Option<
@@ -4007,14 +3484,8 @@ pub struct MonitorCreateResponseEnvironmentsActiveIncident {
     pub starting_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorCreateResponseEnvironmentsActiveIncidentBrokenNotice`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseEnvironmentsActiveIncidentBrokenNotice {
     #[serde(rename = "environmentMutedTimestamp")]
     pub environment_muted_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -4022,14 +3493,8 @@ pub struct MonitorCreateResponseEnvironmentsActiveIncidentBrokenNotice {
     pub user_notified_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorCreateResponseOwner`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseOwner {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -4039,6 +3504,7 @@ pub struct MonitorCreateResponseOwner {
     pub type_: MonitorCreateResponseOwnerType,
 }
 ///`MonitorCreateResponseOwnerType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -4049,8 +3515,7 @@ pub struct MonitorCreateResponseOwner {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorCreateResponseOwnerType {
     #[serde(rename = "user")]
@@ -4095,14 +3560,8 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorCreateResponseOwn
     }
 }
 ///`MonitorCreateResponseProject`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorCreateResponseProject {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: MonitorCreateResponseProjectAvatar,
@@ -4184,15 +3643,8 @@ pub struct MonitorCreateResponseProject {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`MonitorCreateResponseProjectAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct MonitorCreateResponseProjectAvatar {
     #[serde(
         rename = "avatarType",
@@ -4211,14 +3663,8 @@ pub struct MonitorCreateResponseProjectAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponse {
     #[serde(
         rename = "alertRule",
@@ -4241,27 +3687,15 @@ pub struct MonitorObserveResponse {
     pub status: ::std::string::String,
 }
 ///`MonitorObserveResponseAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseAlertRule {
     pub environment: ::std::string::String,
     pub targets: ::std::vec::Vec<MonitorObserveResponseAlertRuleTargetsItem>,
 }
 ///`MonitorObserveResponseAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseAlertRuleTargetsItem {
     #[serde(rename = "targetIdentifier")]
     pub target_identifier: i64,
@@ -4269,14 +3703,8 @@ pub struct MonitorObserveResponseAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorObserveResponseConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseConfig {
     #[serde(default)]
     pub alert_rule_id: ::std::option::Option<i64>,
@@ -4294,14 +3722,8 @@ pub struct MonitorObserveResponseConfig {
     pub timezone: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorObserveResponseConfigSchedule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum MonitorObserveResponseConfigSchedule {
     String(::std::string::String),
@@ -4314,6 +3736,7 @@ for MonitorObserveResponseConfigSchedule {
     }
 }
 ///`MonitorObserveResponseConfigScheduleType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -4324,8 +3747,7 @@ for MonitorObserveResponseConfigSchedule {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorObserveResponseConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -4371,14 +3793,8 @@ for MonitorObserveResponseConfigScheduleType {
     }
 }
 ///`MonitorObserveResponseEnvironments`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseEnvironments {
     #[serde(rename = "activeIncident", default)]
     pub active_incident: ::std::option::Option<
@@ -4398,14 +3814,8 @@ pub struct MonitorObserveResponseEnvironments {
     pub status: ::std::string::String,
 }
 ///`MonitorObserveResponseEnvironmentsActiveIncident`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseEnvironmentsActiveIncident {
     #[serde(rename = "brokenNotice", default)]
     pub broken_notice: ::std::option::Option<
@@ -4417,14 +3827,8 @@ pub struct MonitorObserveResponseEnvironmentsActiveIncident {
     pub starting_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorObserveResponseEnvironmentsActiveIncidentBrokenNotice`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseEnvironmentsActiveIncidentBrokenNotice {
     #[serde(rename = "environmentMutedTimestamp")]
     pub environment_muted_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -4432,14 +3836,8 @@ pub struct MonitorObserveResponseEnvironmentsActiveIncidentBrokenNotice {
     pub user_notified_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorObserveResponseOwner`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseOwner {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -4449,6 +3847,7 @@ pub struct MonitorObserveResponseOwner {
     pub type_: MonitorObserveResponseOwnerType,
 }
 ///`MonitorObserveResponseOwnerType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -4459,8 +3858,7 @@ pub struct MonitorObserveResponseOwner {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorObserveResponseOwnerType {
     #[serde(rename = "user")]
@@ -4505,14 +3903,8 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorObserveResponseOw
     }
 }
 ///`MonitorObserveResponseProject`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorObserveResponseProject {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: MonitorObserveResponseProjectAvatar,
@@ -4594,15 +3986,8 @@ pub struct MonitorObserveResponseProject {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`MonitorObserveResponseProjectAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct MonitorObserveResponseProjectAvatar {
     #[serde(
         rename = "avatarType",
@@ -4623,14 +4008,8 @@ pub struct MonitorObserveResponseProjectAvatar {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateRequest {
     ///Alert rule configuration created alongside the monitor.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -4658,14 +4037,8 @@ pub struct MonitorUpdateRequest {
     pub status: MonitorUpdateRequestStatus,
 }
 ///`MonitorUpdateRequestAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateRequestAlertRule {
     ///Name of the environment
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -4674,17 +4047,8 @@ pub struct MonitorUpdateRequestAlertRule {
     pub targets: ::std::vec::Vec<MonitorUpdateRequestAlertRuleTargetsItem>,
 }
 ///Name of the environment
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct MonitorUpdateRequestAlertRuleEnvironment(::std::string::String);
 impl ::std::ops::Deref for MonitorUpdateRequestAlertRuleEnvironment {
@@ -4704,10 +4068,7 @@ impl ::std::str::FromStr for MonitorUpdateRequestAlertRuleEnvironment {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for MonitorUpdateRequestAlertRuleEnvironment {
@@ -4715,7 +4076,10 @@ impl ::std::convert::TryFrom<&str> for MonitorUpdateRequestAlertRuleEnvironment 
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -4724,7 +4088,7 @@ for MonitorUpdateRequestAlertRuleEnvironment {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestAlertRuleEnvironment {
@@ -4732,22 +4096,17 @@ impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestAlertRuleEnvironment
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`MonitorUpdateRequestAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateRequestAlertRuleTargetsItem {
     ///ID of target object
     pub target_identifier: i64,
@@ -4755,14 +4114,8 @@ pub struct MonitorUpdateRequestAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorUpdateRequestConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateRequestConfig {
     ///How long (in minutes) after the expected checkin time will we wait until we consider the checkin to have been missed.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -5391,6 +4744,7 @@ pub struct MonitorUpdateRequestConfig {
 
 * `crontab`
 * `interval`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -5401,8 +4755,7 @@ pub struct MonitorUpdateRequestConfig {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorUpdateRequestConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -5448,17 +4801,8 @@ for MonitorUpdateRequestConfigScheduleType {
     }
 }
 ///Name of the monitor. Used for notifications. If not set the slug will be derived from your monitor name.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct MonitorUpdateRequestName(::std::string::String);
 impl ::std::ops::Deref for MonitorUpdateRequestName {
@@ -5477,10 +4821,7 @@ impl ::std::str::FromStr for MonitorUpdateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 128usize {
-            return Err("longer than 128 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for MonitorUpdateRequestName {
@@ -5488,7 +4829,10 @@ impl ::std::convert::TryFrom<&str> for MonitorUpdateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 128usize {
+            return Err("longer than 128 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for MonitorUpdateRequestName {
@@ -5496,7 +4840,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorUpdateRequestName
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestName {
@@ -5504,25 +4848,17 @@ impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Uniquely identifies your monitor within your organization. Changing this slug will require updates to any instrumented check-in calls.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct MonitorUpdateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for MonitorUpdateRequestSlug {
@@ -5541,15 +4877,7 @@ impl ::std::str::FromStr for MonitorUpdateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for MonitorUpdateRequestSlug {
@@ -5557,7 +4885,15 @@ impl ::std::convert::TryFrom<&str> for MonitorUpdateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for MonitorUpdateRequestSlug {
@@ -5565,7 +4901,7 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorUpdateRequestSlug
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestSlug {
@@ -5573,8 +4909,9 @@ impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -5584,6 +4921,7 @@ impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestSlug {
 
 * `active`
 * `disabled`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -5594,8 +4932,7 @@ impl<'de> ::serde::Deserialize<'de> for MonitorUpdateRequestSlug {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorUpdateRequestStatus {
     #[serde(rename = "active")]
@@ -5645,14 +4982,8 @@ impl ::std::default::Default for MonitorUpdateRequestStatus {
     }
 }
 ///`MonitorUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponse {
     #[serde(
         rename = "alertRule",
@@ -5675,27 +5006,15 @@ pub struct MonitorUpdateResponse {
     pub status: ::std::string::String,
 }
 ///`MonitorUpdateResponseAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseAlertRule {
     pub environment: ::std::string::String,
     pub targets: ::std::vec::Vec<MonitorUpdateResponseAlertRuleTargetsItem>,
 }
 ///`MonitorUpdateResponseAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseAlertRuleTargetsItem {
     #[serde(rename = "targetIdentifier")]
     pub target_identifier: i64,
@@ -5703,14 +5022,8 @@ pub struct MonitorUpdateResponseAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorUpdateResponseConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseConfig {
     #[serde(default)]
     pub alert_rule_id: ::std::option::Option<i64>,
@@ -5728,14 +5041,8 @@ pub struct MonitorUpdateResponseConfig {
     pub timezone: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorUpdateResponseConfigSchedule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum MonitorUpdateResponseConfigSchedule {
     String(::std::string::String),
@@ -5747,6 +5054,7 @@ impl ::std::convert::From<::std::vec::Vec<i64>> for MonitorUpdateResponseConfigS
     }
 }
 ///`MonitorUpdateResponseConfigScheduleType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -5757,8 +5065,7 @@ impl ::std::convert::From<::std::vec::Vec<i64>> for MonitorUpdateResponseConfigS
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorUpdateResponseConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -5804,14 +5111,8 @@ for MonitorUpdateResponseConfigScheduleType {
     }
 }
 ///`MonitorUpdateResponseEnvironments`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseEnvironments {
     #[serde(rename = "activeIncident", default)]
     pub active_incident: ::std::option::Option<
@@ -5831,14 +5132,8 @@ pub struct MonitorUpdateResponseEnvironments {
     pub status: ::std::string::String,
 }
 ///`MonitorUpdateResponseEnvironmentsActiveIncident`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseEnvironmentsActiveIncident {
     #[serde(rename = "brokenNotice", default)]
     pub broken_notice: ::std::option::Option<
@@ -5850,14 +5145,8 @@ pub struct MonitorUpdateResponseEnvironmentsActiveIncident {
     pub starting_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorUpdateResponseEnvironmentsActiveIncidentBrokenNotice`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseEnvironmentsActiveIncidentBrokenNotice {
     #[serde(rename = "environmentMutedTimestamp")]
     pub environment_muted_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -5865,14 +5154,8 @@ pub struct MonitorUpdateResponseEnvironmentsActiveIncidentBrokenNotice {
     pub user_notified_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorUpdateResponseOwner`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseOwner {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -5882,6 +5165,7 @@ pub struct MonitorUpdateResponseOwner {
     pub type_: MonitorUpdateResponseOwnerType,
 }
 ///`MonitorUpdateResponseOwnerType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -5892,8 +5176,7 @@ pub struct MonitorUpdateResponseOwner {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum MonitorUpdateResponseOwnerType {
     #[serde(rename = "user")]
@@ -5938,14 +5221,8 @@ impl ::std::convert::TryFrom<::std::string::String> for MonitorUpdateResponseOwn
     }
 }
 ///`MonitorUpdateResponseProject`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct MonitorUpdateResponseProject {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: MonitorUpdateResponseProjectAvatar,
@@ -6027,15 +5304,8 @@ pub struct MonitorUpdateResponseProject {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`MonitorUpdateResponseProjectAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct MonitorUpdateResponseProjectAvatar {
     #[serde(
         rename = "avatarType",
@@ -6054,14 +5324,8 @@ pub struct MonitorUpdateResponseProjectAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateRequest {
     ///The email address to send the invitation to.
     pub email: OrganizationMemberCreateRequestEmail,
@@ -6113,17 +5377,8 @@ pub struct OrganizationMemberCreateRequest {
     pub teams: ::std::vec::Vec<::serde_json::Value>,
 }
 ///The email address to send the invitation to.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct OrganizationMemberCreateRequestEmail(::std::string::String);
 impl ::std::ops::Deref for OrganizationMemberCreateRequestEmail {
@@ -6143,10 +5398,7 @@ impl ::std::str::FromStr for OrganizationMemberCreateRequestEmail {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 75usize {
-            return Err("longer than 75 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for OrganizationMemberCreateRequestEmail {
@@ -6154,7 +5406,10 @@ impl ::std::convert::TryFrom<&str> for OrganizationMemberCreateRequestEmail {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 75usize {
+            return Err("longer than 75 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -6163,7 +5418,7 @@ for OrganizationMemberCreateRequestEmail {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for OrganizationMemberCreateRequestEmail {
@@ -6171,8 +5426,9 @@ impl<'de> ::serde::Deserialize<'de> for OrganizationMemberCreateRequestEmail {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -6191,6 +5447,7 @@ impl<'de> ::serde::Deserialize<'de> for OrganizationMemberCreateRequestEmail {
         They automatically assume the Team Admin role for teams they join.
         Note: This role can no longer be assigned in Business and Enterprise plans. Use `TeamRoles` instead.
         */
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -6201,8 +5458,7 @@ impl<'de> ::serde::Deserialize<'de> for OrganizationMemberCreateRequestEmail {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationMemberCreateRequestOrgRole {
     #[serde(rename = "billing")]
@@ -6270,6 +5526,7 @@ impl ::std::default::Default for OrganizationMemberCreateRequestOrgRole {
 * `admin` - Admin
 * `manager` - Manager
 * `owner` - Owner*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -6280,8 +5537,7 @@ impl ::std::default::Default for OrganizationMemberCreateRequestOrgRole {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationMemberCreateRequestRole {
     #[serde(rename = "member")]
@@ -6340,14 +5596,8 @@ impl ::std::default::Default for OrganizationMemberCreateRequestRole {
     }
 }
 ///A team the member is on.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateRequestTeamRolesItem {
     ///Team role; unset keeps the role Sentry assigns.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -6357,6 +5607,7 @@ pub struct OrganizationMemberCreateRequestTeamRolesItem {
     pub team_slug: ::std::string::String,
 }
 ///Team role; unset keeps the role Sentry assigns.
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -6367,8 +5618,7 @@ pub struct OrganizationMemberCreateRequestTeamRolesItem {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationMemberCreateRequestTeamRolesItemRole {
     #[serde(rename = "contributor")]
@@ -6414,14 +5664,8 @@ for OrganizationMemberCreateRequestTeamRolesItemRole {
     }
 }
 ///`OrganizationMemberCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponse {
     #[serde(rename = "dateCreated")]
     pub date_created: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -6449,14 +5693,8 @@ pub struct OrganizationMemberCreateResponse {
     pub user: ::std::option::Option<OrganizationMemberCreateResponseUser>,
 }
 ///`OrganizationMemberCreateResponseExternalUsersItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseExternalUsersItem {
     #[serde(
         rename = "externalId",
@@ -6475,14 +5713,8 @@ pub struct OrganizationMemberCreateResponseExternalUsersItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberCreateResponseFlags`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseFlags {
     #[serde(rename = "idp:provisioned")]
     pub idp_provisioned: bool,
@@ -6498,14 +5730,8 @@ pub struct OrganizationMemberCreateResponseFlags {
     pub sso_linked: bool,
 }
 ///`OrganizationMemberCreateResponseUser`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseUser {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub authenticators: ::std::vec::Vec<::serde_json::Value>,
@@ -6547,15 +5773,8 @@ pub struct OrganizationMemberCreateResponseUser {
     pub username: ::std::string::String,
 }
 ///`OrganizationMemberCreateResponseUserAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationMemberCreateResponseUserAvatar {
     #[serde(
         rename = "avatarType",
@@ -6574,28 +5793,16 @@ pub struct OrganizationMemberCreateResponseUserAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberCreateResponseUserEmailsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseUserEmailsItem {
     pub email: ::std::string::String,
     pub id: ::std::string::String,
     pub is_verified: bool,
 }
 ///`OrganizationMemberCreateResponseUserIdentitiesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseUserIdentitiesItem {
     #[serde(rename = "dateSynced")]
     pub date_synced: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -6607,40 +5814,22 @@ pub struct OrganizationMemberCreateResponseUserIdentitiesItem {
     pub provider: OrganizationMemberCreateResponseUserIdentitiesItemProvider,
 }
 ///`OrganizationMemberCreateResponseUserIdentitiesItemOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseUserIdentitiesItemOrganization {
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`OrganizationMemberCreateResponseUserIdentitiesItemProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberCreateResponseUserIdentitiesItemProvider {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`OrganizationMemberObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberObserveResponse {
     #[serde(rename = "dateCreated")]
     pub date_created: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -6686,14 +5875,8 @@ pub struct OrganizationMemberObserveResponse {
     pub user: ::std::option::Option<OrganizationMemberObserveResponseUser>,
 }
 ///`OrganizationMemberObserveResponseExternalUsersItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberObserveResponseExternalUsersItem {
     #[serde(
         rename = "externalId",
@@ -6712,14 +5895,8 @@ pub struct OrganizationMemberObserveResponseExternalUsersItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberObserveResponseFlags`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberObserveResponseFlags {
     #[serde(rename = "idp:provisioned")]
     pub idp_provisioned: bool,
@@ -6735,14 +5912,8 @@ pub struct OrganizationMemberObserveResponseFlags {
     pub sso_linked: bool,
 }
 ///`OrganizationMemberObserveResponseOrgRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberObserveResponseOrgRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -6761,14 +5932,8 @@ pub struct OrganizationMemberObserveResponseOrgRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationMemberObserveResponseTeamRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberObserveResponseTeamRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -6785,14 +5950,8 @@ pub struct OrganizationMemberObserveResponseTeamRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationMemberObserveResponseTeamRolesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberObserveResponseTeamRolesItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub role: ::std::option::Option<::std::string::String>,
@@ -6800,15 +5959,8 @@ pub struct OrganizationMemberObserveResponseTeamRolesItem {
     pub team_slug: ::std::string::String,
 }
 ///The Sentry user; unset until the invite is accepted.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationMemberObserveResponseUser {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -6820,15 +5972,8 @@ pub struct OrganizationMemberObserveResponseUser {
     pub username: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberUpdateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationMemberUpdateRequest {
     /**The organization role of the member. The options are:
 
@@ -6885,6 +6030,7 @@ Configures the team role of the member. The two roles are:
         They automatically assume the Team Admin role for teams they join.
         Note: This role can no longer be assigned in Business and Enterprise plans. Use `TeamRoles` instead.
         */
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -6895,8 +6041,7 @@ Configures the team role of the member. The two roles are:
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationMemberUpdateRequestOrgRole {
     #[serde(rename = "billing")]
@@ -6954,14 +6099,8 @@ for OrganizationMemberUpdateRequestOrgRole {
     }
 }
 ///`OrganizationMemberUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberUpdateResponse {
     #[serde(rename = "dateCreated")]
     pub date_created: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -7007,14 +6146,8 @@ pub struct OrganizationMemberUpdateResponse {
     pub user: ::std::option::Option<OrganizationMemberUpdateResponseUser>,
 }
 ///`OrganizationMemberUpdateResponseExternalUsersItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberUpdateResponseExternalUsersItem {
     #[serde(
         rename = "externalId",
@@ -7033,14 +6166,8 @@ pub struct OrganizationMemberUpdateResponseExternalUsersItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberUpdateResponseFlags`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberUpdateResponseFlags {
     #[serde(rename = "idp:provisioned")]
     pub idp_provisioned: bool,
@@ -7056,14 +6183,8 @@ pub struct OrganizationMemberUpdateResponseFlags {
     pub sso_linked: bool,
 }
 ///`OrganizationMemberUpdateResponseOrgRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberUpdateResponseOrgRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -7082,14 +6203,8 @@ pub struct OrganizationMemberUpdateResponseOrgRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationMemberUpdateResponseTeamRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberUpdateResponseTeamRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -7106,14 +6221,8 @@ pub struct OrganizationMemberUpdateResponseTeamRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationMemberUpdateResponseTeamRolesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationMemberUpdateResponseTeamRolesItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub role: ::std::option::Option<::std::string::String>,
@@ -7121,15 +6230,8 @@ pub struct OrganizationMemberUpdateResponseTeamRolesItem {
     pub team_slug: ::std::string::String,
 }
 ///The Sentry user; unset until the invite is accepted.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationMemberUpdateResponseUser {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -7141,14 +6243,8 @@ pub struct OrganizationMemberUpdateResponseUser {
     pub username: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationObserveResponse {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub access: ::std::vec::Vec<::std::string::String>,
@@ -7164,7 +6260,7 @@ pub struct OrganizationObserveResponse {
     #[serde(
         rename = "extraOptions",
         default,
-        skip_serializing_if = ":: std :: collections :: HashMap::is_empty"
+        skip_serializing_if = "::std::collections::HashMap::is_empty"
     )]
     pub extra_options: ::std::collections::HashMap<
         ::std::string::String,
@@ -7193,15 +6289,8 @@ pub struct OrganizationObserveResponse {
     pub status: OrganizationObserveResponseStatus,
 }
 ///`OrganizationObserveResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationObserveResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -7220,14 +6309,8 @@ pub struct OrganizationObserveResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationObserveResponseLinks`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationObserveResponseLinks {
     #[serde(rename = "organizationUrl")]
     pub organization_url: ::std::string::String,
@@ -7235,14 +6318,8 @@ pub struct OrganizationObserveResponseLinks {
     pub region_url: ::std::string::String,
 }
 ///`OrganizationObserveResponseOnboardingTasksItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationObserveResponseOnboardingTasksItem {
     #[serde(rename = "completionSeen", default)]
     pub completion_seen: ::std::option::Option<
@@ -7256,28 +6333,15 @@ pub struct OrganizationObserveResponseOnboardingTasksItem {
     pub task: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationObserveResponseStatus`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationObserveResponseStatus {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`OrganizationUpdateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationUpdateRequest {
     ///Specify `true` to allow members to create, edit, and delete alert rules by granting them the `alerts:write` scope.
     #[serde(
@@ -7527,6 +6591,7 @@ Below is an example of a payload for a set of advanced data scrubbing rules for 
 * `admin` - Admin
 * `manager` - Manager
 * `owner` - Owner*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -7537,8 +6602,7 @@ Below is an example of a payload for a set of advanced data scrubbing rules for 
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationUpdateRequestAttachmentsRole {
     #[serde(rename = "member")]
@@ -7595,6 +6659,7 @@ for OrganizationUpdateRequestAttachmentsRole {
 
 * `letter_avatar` - Use initials
 * `upload` - Upload an image*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -7605,8 +6670,7 @@ for OrganizationUpdateRequestAttachmentsRole {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationUpdateRequestAvatarType {
     #[serde(rename = "letter_avatar")]
@@ -7657,6 +6721,7 @@ for OrganizationUpdateRequestAvatarType {
 * `admin` - Admin
 * `manager` - Manager
 * `owner` - Owner*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -7667,8 +6732,7 @@ for OrganizationUpdateRequestAvatarType {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationUpdateRequestDebugFilesRole {
     #[serde(rename = "member")]
@@ -7727,6 +6791,7 @@ for OrganizationUpdateRequestDebugFilesRole {
 * `admin` - Admin
 * `manager` - Manager
 * `owner` - Owner*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -7737,8 +6802,7 @@ for OrganizationUpdateRequestDebugFilesRole {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum OrganizationUpdateRequestDefaultRole {
     #[serde(rename = "member")]
@@ -7792,17 +6856,8 @@ for OrganizationUpdateRequestDefaultRole {
     }
 }
 ///The new name for the organization.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct OrganizationUpdateRequestName(::std::string::String);
 impl ::std::ops::Deref for OrganizationUpdateRequestName {
@@ -7821,10 +6876,7 @@ impl ::std::str::FromStr for OrganizationUpdateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for OrganizationUpdateRequestName {
@@ -7832,7 +6884,10 @@ impl ::std::convert::TryFrom<&str> for OrganizationUpdateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for OrganizationUpdateRequestName {
@@ -7840,7 +6895,7 @@ impl ::std::convert::TryFrom<::std::string::String> for OrganizationUpdateReques
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for OrganizationUpdateRequestName {
@@ -7848,25 +6903,17 @@ impl<'de> ::serde::Deserialize<'de> for OrganizationUpdateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///The new slug for the organization, which needs to be unique.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct OrganizationUpdateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for OrganizationUpdateRequestSlug {
@@ -7885,10 +6932,7 @@ impl ::std::str::FromStr for OrganizationUpdateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for OrganizationUpdateRequestSlug {
@@ -7896,7 +6940,10 @@ impl ::std::convert::TryFrom<&str> for OrganizationUpdateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for OrganizationUpdateRequestSlug {
@@ -7904,7 +6951,7 @@ impl ::std::convert::TryFrom<::std::string::String> for OrganizationUpdateReques
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for OrganizationUpdateRequestSlug {
@@ -7912,22 +6959,17 @@ impl<'de> ::serde::Deserialize<'de> for OrganizationUpdateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`OrganizationUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponse {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub access: ::std::vec::Vec<::std::string::String>,
@@ -7994,7 +7036,7 @@ pub struct OrganizationUpdateResponse {
     #[serde(
         rename = "extraOptions",
         default,
-        skip_serializing_if = ":: std :: collections :: HashMap::is_empty"
+        skip_serializing_if = "::std::collections::HashMap::is_empty"
     )]
     pub extra_options: ::std::collections::HashMap<
         ::std::string::String,
@@ -8078,15 +7120,8 @@ pub struct OrganizationUpdateResponse {
     pub trusted_relays: ::std::vec::Vec<OrganizationUpdateResponseTrustedRelaysItem>,
 }
 ///`OrganizationUpdateResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationUpdateResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -8105,14 +7140,8 @@ pub struct OrganizationUpdateResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseLinks`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseLinks {
     #[serde(rename = "organizationUrl")]
     pub organization_url: ::std::string::String,
@@ -8120,14 +7149,8 @@ pub struct OrganizationUpdateResponseLinks {
     pub region_url: ::std::string::String,
 }
 ///`OrganizationUpdateResponseOnboardingTasksItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseOnboardingTasksItem {
     #[serde(rename = "completionSeen", default)]
     pub completion_seen: ::std::option::Option<
@@ -8141,14 +7164,8 @@ pub struct OrganizationUpdateResponseOnboardingTasksItem {
     pub task: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseOrgRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseOrgRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -8167,14 +7184,8 @@ pub struct OrganizationUpdateResponseOrgRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationUpdateResponseProjectsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseProjectsItem {
     pub access: ::std::vec::Vec<::std::string::String>,
     #[serde(rename = "dateCreated")]
@@ -8272,67 +7283,37 @@ pub struct OrganizationUpdateResponseProjectsItem {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`OrganizationUpdateResponseProjectsItemLatestRelease`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseProjectsItemLatestRelease {
     pub version: ::std::string::String,
 }
 ///`OrganizationUpdateResponseProjectsItemTeam`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseProjectsItemTeam {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`OrganizationUpdateResponseProjectsItemTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseProjectsItemTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`OrganizationUpdateResponseStatus`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseStatus {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`OrganizationUpdateResponseTeamRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -8349,14 +7330,8 @@ pub struct OrganizationUpdateResponseTeamRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItem {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: OrganizationUpdateResponseTeamsItemAvatar,
@@ -8392,15 +7367,8 @@ pub struct OrganizationUpdateResponseTeamsItem {
     pub team_role: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTeamsItemAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemAvatar {
     #[serde(
         rename = "avatarType",
@@ -8419,14 +7387,8 @@ pub struct OrganizationUpdateResponseTeamsItemAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTeamsItemExternalTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemExternalTeamsItem {
     #[serde(
         rename = "externalId",
@@ -8445,14 +7407,8 @@ pub struct OrganizationUpdateResponseTeamsItemExternalTeamsItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTeamsItemOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemOrganization {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub access: ::std::vec::Vec<::std::string::String>,
@@ -8468,7 +7424,7 @@ pub struct OrganizationUpdateResponseTeamsItemOrganization {
     #[serde(
         rename = "extraOptions",
         default,
-        skip_serializing_if = ":: std :: collections :: HashMap::is_empty"
+        skip_serializing_if = "::std::collections::HashMap::is_empty"
     )]
     pub extra_options: ::std::collections::HashMap<
         ::std::string::String,
@@ -8497,15 +7453,8 @@ pub struct OrganizationUpdateResponseTeamsItemOrganization {
     pub status: OrganizationUpdateResponseTeamsItemOrganizationStatus,
 }
 ///`OrganizationUpdateResponseTeamsItemOrganizationAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemOrganizationAvatar {
     #[serde(
         rename = "avatarType",
@@ -8524,14 +7473,8 @@ pub struct OrganizationUpdateResponseTeamsItemOrganizationAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTeamsItemOrganizationLinks`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemOrganizationLinks {
     #[serde(rename = "organizationUrl")]
     pub organization_url: ::std::string::String,
@@ -8539,14 +7482,8 @@ pub struct OrganizationUpdateResponseTeamsItemOrganizationLinks {
     pub region_url: ::std::string::String,
 }
 ///`OrganizationUpdateResponseTeamsItemOrganizationOnboardingTasksItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemOrganizationOnboardingTasksItem {
     #[serde(rename = "completionSeen", default)]
     pub completion_seen: ::std::option::Option<
@@ -8560,27 +7497,15 @@ pub struct OrganizationUpdateResponseTeamsItemOrganizationOnboardingTasksItem {
     pub task: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTeamsItemOrganizationStatus`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemOrganizationStatus {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`OrganizationUpdateResponseTeamsItemProjectsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemProjectsItem {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: OrganizationUpdateResponseTeamsItemProjectsItemAvatar,
@@ -8662,15 +7587,8 @@ pub struct OrganizationUpdateResponseTeamsItemProjectsItem {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`OrganizationUpdateResponseTeamsItemProjectsItemAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationUpdateResponseTeamsItemProjectsItemAvatar {
     #[serde(
         rename = "avatarType",
@@ -8689,15 +7607,8 @@ pub struct OrganizationUpdateResponseTeamsItemProjectsItemAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationUpdateResponseTrustedRelaysItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct OrganizationUpdateResponseTrustedRelaysItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub created: ::std::option::Option<::chrono::DateTime<::chrono::offset::Utc>>,
@@ -8717,14 +7628,8 @@ pub struct OrganizationUpdateResponseTrustedRelaysItem {
     pub public_key: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectCreateRequest {
     /**
 Defaults to true where the behavior is to alert the user on every new
@@ -8744,17 +7649,8 @@ their own alerts to be notified of new issues.
     pub slug: ::std::option::Option<ProjectCreateRequestSlug>,
 }
 ///The name for the project.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectCreateRequestName(::std::string::String);
 impl ::std::ops::Deref for ProjectCreateRequestName {
@@ -8773,10 +7669,7 @@ impl ::std::str::FromStr for ProjectCreateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectCreateRequestName {
@@ -8784,7 +7677,10 @@ impl ::std::convert::TryFrom<&str> for ProjectCreateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for ProjectCreateRequestName {
@@ -8792,7 +7688,7 @@ impl ::std::convert::TryFrom<::std::string::String> for ProjectCreateRequestName
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectCreateRequestName {
@@ -8800,8 +7696,9 @@ impl<'de> ::serde::Deserialize<'de> for ProjectCreateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -8809,17 +7706,8 @@ impl<'de> ::serde::Deserialize<'de> for ProjectCreateRequestName {
 }
 /**Uniquely identifies a project and is used for the interface.
         If not provided, it is automatically generated from the name.*/
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectCreateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for ProjectCreateRequestSlug {
@@ -8838,15 +7726,7 @@ impl ::std::str::FromStr for ProjectCreateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectCreateRequestSlug {
@@ -8854,7 +7734,15 @@ impl ::std::convert::TryFrom<&str> for ProjectCreateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for ProjectCreateRequestSlug {
@@ -8862,7 +7750,7 @@ impl ::std::convert::TryFrom<::std::string::String> for ProjectCreateRequestSlug
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectCreateRequestSlug {
@@ -8870,22 +7758,17 @@ impl<'de> ::serde::Deserialize<'de> for ProjectCreateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`ProjectCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectCreateResponse {
     pub access: ::std::vec::Vec<::std::string::String>,
     #[serde(rename = "dateCreated")]
@@ -8981,54 +7864,30 @@ pub struct ProjectCreateResponse {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`ProjectCreateResponseLatestRelease`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectCreateResponseLatestRelease {
     pub version: ::std::string::String,
 }
 ///`ProjectCreateResponseTeam`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectCreateResponseTeam {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectCreateResponseTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectCreateResponseTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectKeyCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyCreateRequest {
     ///The optional name of the key. If not provided it will be automatically generated.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -9055,17 +7914,8 @@ impl ::std::default::Default for ProjectKeyCreateRequest {
     }
 }
 ///The optional name of the key. If not provided it will be automatically generated.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectKeyCreateRequestName(::std::string::String);
 impl ::std::ops::Deref for ProjectKeyCreateRequestName {
@@ -9084,10 +7934,7 @@ impl ::std::str::FromStr for ProjectKeyCreateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectKeyCreateRequestName {
@@ -9095,7 +7942,10 @@ impl ::std::convert::TryFrom<&str> for ProjectKeyCreateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for ProjectKeyCreateRequestName {
@@ -9103,7 +7953,7 @@ impl ::std::convert::TryFrom<::std::string::String> for ProjectKeyCreateRequestN
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectKeyCreateRequestName {
@@ -9111,8 +7961,9 @@ impl<'de> ::serde::Deserialize<'de> for ProjectKeyCreateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -9128,15 +7979,8 @@ disable entirely set `rateLimit` to null.
     }
 }
 ```*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectKeyCreateRequestRateLimit {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub count: ::std::option::Option<u64>,
@@ -9144,6 +7988,7 @@ pub struct ProjectKeyCreateRequestRateLimit {
     pub window: ::std::option::Option<i64>,
 }
 #[doc = "* `user`\n* `profiling`\n* `tempest`\n* `demo`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -9154,8 +7999,7 @@ pub struct ProjectKeyCreateRequestRateLimit {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum ProjectKeyCreateRequestUseCase {
     #[serde(rename = "user")]
@@ -9213,14 +8057,8 @@ impl ::std::default::Default for ProjectKeyCreateRequestUseCase {
     }
 }
 ///This represents a Sentry Project Client Key.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyCreateResponse {
     #[serde(rename = "browserSdk")]
     pub browser_sdk: ProjectKeyCreateResponseBrowserSdk,
@@ -9248,26 +8086,14 @@ pub struct ProjectKeyCreateResponse {
     pub use_case: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectKeyCreateResponseBrowserSdk`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyCreateResponseBrowserSdk {
     pub choices: ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
 }
 ///`ProjectKeyCreateResponseDsn`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyCreateResponseDsn {
     pub cdn: ::std::string::String,
     pub crons: ::std::string::String,
@@ -9284,14 +8110,8 @@ pub struct ProjectKeyCreateResponseDsn {
     pub unreal: ::std::string::String,
 }
 ///`ProjectKeyCreateResponseDynamicSdkLoaderOptions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyCreateResponseDynamicSdkLoaderOptions {
     #[serde(rename = "hasDebug")]
     pub has_debug: bool,
@@ -9305,27 +8125,15 @@ pub struct ProjectKeyCreateResponseDynamicSdkLoaderOptions {
     pub has_replay: bool,
 }
 ///`ProjectKeyCreateResponseRateLimit`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyCreateResponseRateLimit {
     pub count: i64,
     pub window: i64,
 }
 ///This represents a Sentry Project Client Key.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyObserveResponse {
     #[serde(rename = "browserSdk")]
     pub browser_sdk: ProjectKeyObserveResponseBrowserSdk,
@@ -9353,26 +8161,14 @@ pub struct ProjectKeyObserveResponse {
     pub use_case: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectKeyObserveResponseBrowserSdk`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyObserveResponseBrowserSdk {
     pub choices: ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
 }
 ///`ProjectKeyObserveResponseDsn`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyObserveResponseDsn {
     pub cdn: ::std::string::String,
     pub crons: ::std::string::String,
@@ -9389,14 +8185,8 @@ pub struct ProjectKeyObserveResponseDsn {
     pub unreal: ::std::string::String,
 }
 ///`ProjectKeyObserveResponseDynamicSdkLoaderOptions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyObserveResponseDynamicSdkLoaderOptions {
     #[serde(rename = "hasDebug")]
     pub has_debug: bool,
@@ -9410,28 +8200,15 @@ pub struct ProjectKeyObserveResponseDynamicSdkLoaderOptions {
     pub has_replay: bool,
 }
 ///`ProjectKeyObserveResponseRateLimit`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyObserveResponseRateLimit {
     pub count: i64,
     pub window: i64,
 }
 ///`ProjectKeyUpdateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectKeyUpdateRequest {
     /**The Sentry Javascript SDK version to use. The currently supported options are:
 
@@ -9467,6 +8244,7 @@ pub struct ProjectKeyUpdateRequest {
 
 * `latest` - Most recent version
 * `7.x` - Version 7 releases*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -9477,8 +8255,7 @@ pub struct ProjectKeyUpdateRequest {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum ProjectKeyUpdateRequestBrowserSdkVersion {
     #[serde(rename = "latest")]
@@ -9540,15 +8317,8 @@ for ProjectKeyUpdateRequestBrowserSdkVersion {
     }
 }
 ```*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectKeyUpdateRequestDynamicSdkLoaderOptions {
     #[serde(rename = "hasDebug", skip_serializing_if = "::std::option::Option::is_none")]
     pub has_debug: ::std::option::Option<bool>,
@@ -9583,15 +8353,8 @@ disable entirely set `rateLimit` to null.
     }
 }
 ```*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectKeyUpdateRequestRateLimit {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub count: ::std::option::Option<u64>,
@@ -9599,14 +8362,8 @@ pub struct ProjectKeyUpdateRequestRateLimit {
     pub window: ::std::option::Option<i64>,
 }
 ///This represents a Sentry Project Client Key.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyUpdateResponse {
     #[serde(rename = "browserSdk")]
     pub browser_sdk: ProjectKeyUpdateResponseBrowserSdk,
@@ -9634,26 +8391,14 @@ pub struct ProjectKeyUpdateResponse {
     pub use_case: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectKeyUpdateResponseBrowserSdk`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyUpdateResponseBrowserSdk {
     pub choices: ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
 }
 ///`ProjectKeyUpdateResponseDsn`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyUpdateResponseDsn {
     pub cdn: ::std::string::String,
     pub crons: ::std::string::String,
@@ -9670,14 +8415,8 @@ pub struct ProjectKeyUpdateResponseDsn {
     pub unreal: ::std::string::String,
 }
 ///`ProjectKeyUpdateResponseDynamicSdkLoaderOptions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyUpdateResponseDynamicSdkLoaderOptions {
     #[serde(rename = "hasDebug")]
     pub has_debug: bool,
@@ -9691,27 +8430,15 @@ pub struct ProjectKeyUpdateResponseDynamicSdkLoaderOptions {
     pub has_replay: bool,
 }
 ///`ProjectKeyUpdateResponseRateLimit`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectKeyUpdateResponseRateLimit {
     pub count: i64,
     pub window: i64,
 }
 ///`ProjectObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectObserveResponse {
     #[serde(
         rename = "dateCreated",
@@ -9734,40 +8461,21 @@ pub struct ProjectObserveResponse {
     pub teams: ::std::vec::Vec<ProjectObserveResponseTeamsItem>,
 }
 ///`ProjectObserveResponseTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectObserveResponseTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectTeamCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct ProjectTeamCreateRequest {}
 ///`ProjectTeamCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamCreateResponse {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: ProjectTeamCreateResponseAvatar,
@@ -9852,15 +8560,8 @@ pub struct ProjectTeamCreateResponse {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`ProjectTeamCreateResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectTeamCreateResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -9879,42 +8580,24 @@ pub struct ProjectTeamCreateResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectTeamCreateResponseTeam`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamCreateResponseTeam {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectTeamCreateResponseTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamCreateResponseTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectTeamDeleteResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamDeleteResponse {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: ProjectTeamDeleteResponseAvatar,
@@ -9999,15 +8682,8 @@ pub struct ProjectTeamDeleteResponse {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`ProjectTeamDeleteResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectTeamDeleteResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -10026,42 +8702,24 @@ pub struct ProjectTeamDeleteResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectTeamDeleteResponseTeam`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamDeleteResponseTeam {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectTeamDeleteResponseTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamDeleteResponseTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectTeamObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(transparent)]
 pub struct ProjectTeamObserveResponse(
     pub ::std::vec::Vec<ProjectTeamObserveResponseItem>,
@@ -10085,14 +8743,8 @@ for ProjectTeamObserveResponse {
     }
 }
 ///`ProjectTeamObserveResponseItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectTeamObserveResponseItem {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: ProjectTeamObserveResponseItemAvatar,
@@ -10114,15 +8766,8 @@ pub struct ProjectTeamObserveResponseItem {
     pub team_role: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectTeamObserveResponseItemAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectTeamObserveResponseItemAvatar {
     #[serde(
         rename = "avatarType",
@@ -10141,15 +8786,8 @@ pub struct ProjectTeamObserveResponseItemAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectUpdateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct ProjectUpdateRequest {
     ///Origins permitted to send events to this project. Use `*` to allow any.
     #[serde(
@@ -10544,6 +9182,7 @@ E.g. `['release', 'environment']`*/
 * `medium`
 * `high`
 * `always`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -10554,8 +9193,7 @@ E.g. `['release', 'environment']`*/
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum ProjectUpdateRequestAutofixAutomationTuning {
     #[serde(rename = "off")]
@@ -10622,6 +9260,7 @@ for ProjectUpdateRequestAutofixAutomationTuning {
 * `admin` - Admin
 * `manager` - Manager
 * `owner` - Owner*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -10632,8 +9271,7 @@ for ProjectUpdateRequestAutofixAutomationTuning {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum ProjectUpdateRequestDebugFilesRole {
     #[serde(rename = "member")]
@@ -10687,14 +9325,8 @@ for ProjectUpdateRequestDebugFilesRole {
     }
 }
 ///`ProjectUpdateRequestDynamicSamplingBiasesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectUpdateRequestDynamicSamplingBiasesItem {
     #[serde(default)]
     pub active: bool,
@@ -10702,6 +9334,7 @@ pub struct ProjectUpdateRequestDynamicSamplingBiasesItem {
     pub id: ProjectUpdateRequestDynamicSamplingBiasesItemId,
 }
 #[doc = "* `boostEnvironments`\n* `boostKeyTransactions`\n* `boostLatestRelease`\n* `boostLowVolumeTransactions`\n* `boostReplayId`\n* `ignoreHealthChecks`\n* `minimumSampleRate`\n* `recalibrationRule`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -10712,8 +9345,7 @@ pub struct ProjectUpdateRequestDynamicSamplingBiasesItem {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum ProjectUpdateRequestDynamicSamplingBiasesItemId {
     #[serde(rename = "boostEnvironments")]
@@ -10783,17 +9415,8 @@ for ProjectUpdateRequestDynamicSamplingBiasesItemId {
     }
 }
 ///The name for the project
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectUpdateRequestName(::std::string::String);
 impl ::std::ops::Deref for ProjectUpdateRequestName {
@@ -10812,10 +9435,7 @@ impl ::std::str::FromStr for ProjectUpdateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 200usize {
-            return Err("longer than 200 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestName {
@@ -10823,7 +9443,10 @@ impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 200usize {
+            return Err("longer than 200 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for ProjectUpdateRequestName {
@@ -10831,7 +9454,7 @@ impl ::std::convert::TryFrom<::std::string::String> for ProjectUpdateRequestName
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestName {
@@ -10839,25 +9462,17 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Token sent with security reports (CSP, Expect-CT, HPKP) so Sentry can verify their origin.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectUpdateRequestSecurityToken(::std::string::String);
 impl ::std::ops::Deref for ProjectUpdateRequestSecurityToken {
@@ -10876,15 +9491,7 @@ impl ::std::str::FromStr for ProjectUpdateRequestSecurityToken {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^[-a-zA-Z0-9+/=\\s]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[-a-zA-Z0-9+/=\\s]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSecurityToken {
@@ -10892,7 +9499,15 @@ impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSecurityToken {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^[-a-zA-Z0-9+/=\\s]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[-a-zA-Z0-9+/=\\s]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -10901,7 +9516,7 @@ for ProjectUpdateRequestSecurityToken {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSecurityToken {
@@ -10909,25 +9524,17 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSecurityToken {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Name of the header carrying the security token on inbound security reports.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectUpdateRequestSecurityTokenHeader(::std::string::String);
 impl ::std::ops::Deref for ProjectUpdateRequestSecurityTokenHeader {
@@ -10947,15 +9554,7 @@ impl ::std::str::FromStr for ProjectUpdateRequestSecurityTokenHeader {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^[a-zA-Z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^[a-zA-Z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSecurityTokenHeader {
@@ -10963,7 +9562,15 @@ impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSecurityTokenHeader {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^[a-zA-Z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^[a-zA-Z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -10972,7 +9579,7 @@ for ProjectUpdateRequestSecurityTokenHeader {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSecurityTokenHeader {
@@ -10980,25 +9587,17 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSecurityTokenHeader 
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Uniquely identifies a project and is used for the interface.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectUpdateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for ProjectUpdateRequestSlug {
@@ -11017,15 +9616,7 @@ impl ::std::str::FromStr for ProjectUpdateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSlug {
@@ -11033,7 +9624,15 @@ impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for ProjectUpdateRequestSlug {
@@ -11041,7 +9640,7 @@ impl ::std::convert::TryFrom<::std::string::String> for ProjectUpdateRequestSlug
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSlug {
@@ -11049,25 +9648,17 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Custom prefix for emails from this project.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectUpdateRequestSubjectPrefix(::std::string::String);
 impl ::std::ops::Deref for ProjectUpdateRequestSubjectPrefix {
@@ -11086,10 +9677,7 @@ impl ::std::str::FromStr for ProjectUpdateRequestSubjectPrefix {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 200usize {
-            return Err("longer than 200 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSubjectPrefix {
@@ -11097,7 +9685,10 @@ impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSubjectPrefix {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 200usize {
+            return Err("longer than 200 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -11106,7 +9697,7 @@ for ProjectUpdateRequestSubjectPrefix {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSubjectPrefix {
@@ -11114,8 +9705,9 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSubjectPrefix {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -11127,17 +9719,8 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSubjectPrefix {
 - `$projectID`
 - `$orgID`
 - `${tag:key}` - such as `${tag:environment}` or `${tag:release}`.*/
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct ProjectUpdateRequestSubjectTemplate(::std::string::String);
 impl ::std::ops::Deref for ProjectUpdateRequestSubjectTemplate {
@@ -11157,10 +9740,7 @@ impl ::std::str::FromStr for ProjectUpdateRequestSubjectTemplate {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 200usize {
-            return Err("longer than 200 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSubjectTemplate {
@@ -11168,7 +9748,10 @@ impl ::std::convert::TryFrom<&str> for ProjectUpdateRequestSubjectTemplate {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 200usize {
+            return Err("longer than 200 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -11177,7 +9760,7 @@ for ProjectUpdateRequestSubjectTemplate {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSubjectTemplate {
@@ -11185,22 +9768,17 @@ impl<'de> ::serde::Deserialize<'de> for ProjectUpdateRequestSubjectTemplate {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`ProjectUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectUpdateResponse {
     #[serde(
         rename = "dateCreated",
@@ -11223,29 +9801,16 @@ pub struct ProjectUpdateResponse {
     pub teams: ::std::vec::Vec<ProjectUpdateResponseTeamsItem>,
 }
 ///`ProjectUpdateResponseTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ProjectUpdateResponseTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`DashboardAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProvider {
     #[serde(
         rename = "createdBy",
@@ -11293,14 +9858,8 @@ pub struct SentryV1alpha1DashboardAtProvider {
     pub widgets: ::std::vec::Vec<SentryV1alpha1DashboardAtProviderWidgetsItem>,
 }
 ///`DashboardAtProviderCreatedBy`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderCreatedBy {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub authenticators: ::std::vec::Vec<::serde_json::Value>,
@@ -11344,15 +9903,8 @@ pub struct SentryV1alpha1DashboardAtProviderCreatedBy {
     pub username: ::std::string::String,
 }
 ///`DashboardAtProviderCreatedByAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderCreatedByAvatar {
     #[serde(
         rename = "avatarType",
@@ -11371,28 +9923,16 @@ pub struct SentryV1alpha1DashboardAtProviderCreatedByAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardAtProviderCreatedByEmailsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderCreatedByEmailsItem {
     pub email: ::std::string::String,
     pub id: ::std::string::String,
     pub is_verified: bool,
 }
 ///`DashboardAtProviderCreatedByIdentitiesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderCreatedByIdentitiesItem {
     #[serde(rename = "dateSynced")]
     pub date_synced: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -11404,41 +9944,22 @@ pub struct SentryV1alpha1DashboardAtProviderCreatedByIdentitiesItem {
     pub provider: SentryV1alpha1DashboardAtProviderCreatedByIdentitiesItemProvider,
 }
 ///`DashboardAtProviderCreatedByIdentitiesItemOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderCreatedByIdentitiesItemOrganization {
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`DashboardAtProviderCreatedByIdentitiesItemProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderCreatedByIdentitiesItemProvider {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`DashboardAtProviderFilters`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderFilters {
     #[serde(
         rename = "globalFilter",
@@ -11458,14 +9979,8 @@ pub struct SentryV1alpha1DashboardAtProviderFilters {
     pub release_id: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardAtProviderPermissions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderPermissions {
     #[serde(rename = "isEditableByEveryone")]
     pub is_editable_by_everyone: bool,
@@ -11473,14 +9988,8 @@ pub struct SentryV1alpha1DashboardAtProviderPermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///`DashboardAtProviderWidgetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderWidgetsItem {
     #[serde(rename = "axisRange", default)]
     pub axis_range: ::std::option::Option<::std::string::String>,
@@ -11524,14 +10033,8 @@ pub struct SentryV1alpha1DashboardAtProviderWidgetsItem {
     pub widget_type: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardAtProviderWidgetsItemChangedReasonItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderWidgetsItemChangedReasonItem {
     #[serde(default)]
     pub equations: ::std::option::Option<
@@ -11551,14 +10054,8 @@ pub struct SentryV1alpha1DashboardAtProviderWidgetsItemChangedReasonItem {
     pub selected_columns: ::std::vec::Vec<::std::string::String>,
 }
 ///`DashboardAtProviderWidgetsItemChangedReasonItemEquationsItemValue`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum SentryV1alpha1DashboardAtProviderWidgetsItemChangedReasonItemEquationsItemValue {
     String(::std::string::String),
@@ -11571,6 +10068,7 @@ for SentryV1alpha1DashboardAtProviderWidgetsItemChangedReasonItemEquationsItemVa
     }
 }
 ///`DashboardAtProviderWidgetsItemLegendType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -11581,8 +10079,7 @@ for SentryV1alpha1DashboardAtProviderWidgetsItemChangedReasonItemEquationsItemVa
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1DashboardAtProviderWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -11629,14 +10126,8 @@ for SentryV1alpha1DashboardAtProviderWidgetsItemLegendType {
     }
 }
 ///`DashboardAtProviderWidgetsItemQueriesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderWidgetsItemQueriesItem {
     pub aggregates: ::std::vec::Vec<::std::string::String>,
     pub columns: ::std::vec::Vec<::std::string::String>,
@@ -11663,28 +10154,16 @@ pub struct SentryV1alpha1DashboardAtProviderWidgetsItemQueriesItem {
     pub widget_id: ::std::string::String,
 }
 ///`DashboardAtProviderWidgetsItemQueriesItemLinkedDashboardsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderWidgetsItemQueriesItemLinkedDashboardsItem {
     #[serde(rename = "dashboardId")]
     pub dashboard_id: i64,
     pub field: ::std::string::String,
 }
 ///`DashboardAtProviderWidgetsItemQueriesItemOnDemandItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderWidgetsItemQueriesItemOnDemandItem {
     #[serde(rename = "dashboardWidgetQueryId")]
     pub dashboard_widget_query_id: i64,
@@ -11693,14 +10172,8 @@ pub struct SentryV1alpha1DashboardAtProviderWidgetsItemQueriesItemOnDemandItem {
     pub extraction_state: ::std::string::String,
 }
 ///`DashboardAtProviderWidgetsItemThresholds`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardAtProviderWidgetsItemThresholds {
     pub max_values: ::std::collections::HashMap<::std::string::String, i64>,
     #[serde(
@@ -11716,14 +10189,8 @@ pub struct SentryV1alpha1DashboardAtProviderWidgetsItemThresholds {
     pub unit: ::std::string::String,
 }
 ///`DashboardForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardForProvider {
     ///The saved end time for this dashboard.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -11765,14 +10232,8 @@ pub struct SentryV1alpha1DashboardForProvider {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardForProviderPermissions {
     ///Whether the dashboard is editable by everyone.
     pub is_editable_by_everyone: bool,
@@ -11781,17 +10242,8 @@ pub struct SentryV1alpha1DashboardForProviderPermissions {
     pub teams_with_edit_access: ::std::vec::Vec<i64>,
 }
 ///The user defined title for this dashboard.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1DashboardForProviderTitle(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1DashboardForProviderTitle {
@@ -11811,10 +10263,7 @@ impl ::std::str::FromStr for SentryV1alpha1DashboardForProviderTitle {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1DashboardForProviderTitle {
@@ -11822,7 +10271,10 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1DashboardForProviderTitle {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -11831,7 +10283,7 @@ for SentryV1alpha1DashboardForProviderTitle {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1DashboardForProviderTitle {
@@ -11839,8 +10291,9 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1DashboardForProviderTitle 
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -11849,15 +10302,8 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1DashboardForProviderTitle 
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItem {
     #[doc = "* `auto`\n* `dataMin`"]
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -11905,6 +10351,7 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItem {
     >,
 }
 #[doc = "* `auto`\n* `dataMin`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -11915,8 +10362,7 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItem {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1DashboardForProviderWidgetsItemAxisRange {
     #[serde(rename = "auto")]
@@ -11963,6 +10409,7 @@ for SentryV1alpha1DashboardForProviderWidgetsItemAxisRange {
     }
 }
 #[doc = "* `line`\n* `area`\n* `bar`\n* `table`\n* `big_number`\n* `details`\n* `categorical_bar`\n* `wheel`\n* `rage_and_dead_clicks`\n* `server_tree`\n* `text`\n* `agents_traces_table`\n* `heatmap`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -11973,8 +10420,7 @@ for SentryV1alpha1DashboardForProviderWidgetsItemAxisRange {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1DashboardForProviderWidgetsItemDisplayType {
     #[serde(rename = "line")]
@@ -12065,17 +10511,8 @@ for SentryV1alpha1DashboardForProviderWidgetsItemDisplayType {
     }
 }
 ///`DashboardForProviderWidgetsItemInterval`
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItemInterval(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1DashboardForProviderWidgetsItemInterval {
@@ -12095,10 +10532,7 @@ impl ::std::str::FromStr for SentryV1alpha1DashboardForProviderWidgetsItemInterv
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 10usize {
-            return Err("longer than 10 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str>
@@ -12107,7 +10541,10 @@ for SentryV1alpha1DashboardForProviderWidgetsItemInterval {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 10usize {
+            return Err("longer than 10 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -12116,7 +10553,7 @@ for SentryV1alpha1DashboardForProviderWidgetsItemInterval {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de>
@@ -12125,8 +10562,9 @@ for SentryV1alpha1DashboardForProviderWidgetsItemInterval {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -12136,14 +10574,8 @@ for SentryV1alpha1DashboardForProviderWidgetsItemInterval {
 
 The dashboard uses a 6-column grid. Required keys: x, y, w, h.
 Constraints: x (0-5), y (>= 0), w (1-6), h (>= 1), and x + w <= 6.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItemLayout {
     ///Height in grid rows.
     pub h: ::std::num::NonZeroU64,
@@ -12155,6 +10587,7 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItemLayout {
     pub y: u64,
 }
 #[doc = "* `default`\n* `breakdown`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -12165,8 +10598,7 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItemLayout {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1DashboardForProviderWidgetsItemLegendType {
     #[serde(rename = "default")]
@@ -12215,15 +10647,8 @@ for SentryV1alpha1DashboardForProviderWidgetsItemLegendType {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItemQueriesItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub aggregates: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
@@ -12261,14 +10686,8 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItemQueriesItem {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItemQueriesItemLinkedDashboardsItem {
     pub dashboard_id: ::std::string::String,
     pub field: ::std::string::String,
@@ -12276,15 +10695,8 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItemQueriesItemLinkedDashboa
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItemQueriesItemOnDemandExtraction {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub enabled: ::std::option::Option<bool>,
@@ -12292,17 +10704,8 @@ pub struct SentryV1alpha1DashboardForProviderWidgetsItemQueriesItemOnDemandExtra
     pub extraction_state: ::std::option::Option<::std::string::String>,
 }
 ///`DashboardForProviderWidgetsItemTitle`
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1DashboardForProviderWidgetsItemTitle(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1DashboardForProviderWidgetsItemTitle {
@@ -12322,10 +10725,7 @@ impl ::std::str::FromStr for SentryV1alpha1DashboardForProviderWidgetsItemTitle 
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 255usize {
-            return Err("longer than 255 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str>
@@ -12334,7 +10734,10 @@ for SentryV1alpha1DashboardForProviderWidgetsItemTitle {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 255usize {
+            return Err("longer than 255 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -12343,7 +10746,7 @@ for SentryV1alpha1DashboardForProviderWidgetsItemTitle {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de>
@@ -12352,14 +10755,16 @@ for SentryV1alpha1DashboardForProviderWidgetsItemTitle {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 #[doc = "* `discover`\n* `issue`\n* `metrics`\n* `error-events`\n* `transaction-like`\n* `spans`\n* `logs`\n* `tracemetrics`\n* `preprod-app-size`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -12370,8 +10775,7 @@ for SentryV1alpha1DashboardForProviderWidgetsItemTitle {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1DashboardForProviderWidgetsItemWidgetType {
     #[serde(rename = "discover")]
@@ -12446,15 +10850,8 @@ for SentryV1alpha1DashboardForProviderWidgetsItemWidgetType {
     }
 }
 ///`MonitorAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProvider {
     #[serde(
         rename = "alertRule",
@@ -12491,27 +10888,15 @@ pub struct SentryV1alpha1MonitorAtProvider {
     pub status: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorAtProviderAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderAlertRule {
     pub environment: ::std::string::String,
     pub targets: ::std::vec::Vec<SentryV1alpha1MonitorAtProviderAlertRuleTargetsItem>,
 }
 ///`MonitorAtProviderAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderAlertRuleTargetsItem {
     #[serde(rename = "targetIdentifier")]
     pub target_identifier: i64,
@@ -12519,14 +10904,8 @@ pub struct SentryV1alpha1MonitorAtProviderAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorAtProviderConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderConfig {
     #[serde(default)]
     pub alert_rule_id: ::std::option::Option<i64>,
@@ -12544,14 +10923,8 @@ pub struct SentryV1alpha1MonitorAtProviderConfig {
     pub timezone: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorAtProviderConfigSchedule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(untagged)]
 pub enum SentryV1alpha1MonitorAtProviderConfigSchedule {
     String(::std::string::String),
@@ -12564,6 +10937,7 @@ for SentryV1alpha1MonitorAtProviderConfigSchedule {
     }
 }
 ///`MonitorAtProviderConfigScheduleType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -12574,8 +10948,7 @@ for SentryV1alpha1MonitorAtProviderConfigSchedule {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1MonitorAtProviderConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -12622,14 +10995,8 @@ for SentryV1alpha1MonitorAtProviderConfigScheduleType {
     }
 }
 ///`MonitorAtProviderEnvironments`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderEnvironments {
     #[serde(rename = "activeIncident", default)]
     pub active_incident: ::std::option::Option<
@@ -12649,14 +11016,8 @@ pub struct SentryV1alpha1MonitorAtProviderEnvironments {
     pub status: ::std::string::String,
 }
 ///`MonitorAtProviderEnvironmentsActiveIncident`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderEnvironmentsActiveIncident {
     #[serde(rename = "brokenNotice", default)]
     pub broken_notice: ::std::option::Option<
@@ -12668,14 +11029,8 @@ pub struct SentryV1alpha1MonitorAtProviderEnvironmentsActiveIncident {
     pub starting_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorAtProviderEnvironmentsActiveIncidentBrokenNotice`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderEnvironmentsActiveIncidentBrokenNotice {
     #[serde(rename = "environmentMutedTimestamp")]
     pub environment_muted_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -12683,14 +11038,8 @@ pub struct SentryV1alpha1MonitorAtProviderEnvironmentsActiveIncidentBrokenNotice
     pub user_notified_timestamp: ::chrono::DateTime<::chrono::offset::Utc>,
 }
 ///`MonitorAtProviderOwner`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderOwner {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -12700,6 +11049,7 @@ pub struct SentryV1alpha1MonitorAtProviderOwner {
     pub type_: SentryV1alpha1MonitorAtProviderOwnerType,
 }
 ///`MonitorAtProviderOwnerType`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -12710,8 +11060,7 @@ pub struct SentryV1alpha1MonitorAtProviderOwner {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1MonitorAtProviderOwnerType {
     #[serde(rename = "user")]
@@ -12757,14 +11106,8 @@ for SentryV1alpha1MonitorAtProviderOwnerType {
     }
 }
 ///`MonitorAtProviderProject`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderProject {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: SentryV1alpha1MonitorAtProviderProjectAvatar,
@@ -12846,15 +11189,8 @@ pub struct SentryV1alpha1MonitorAtProviderProject {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`MonitorAtProviderProjectAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1MonitorAtProviderProjectAvatar {
     #[serde(
         rename = "avatarType",
@@ -12873,14 +11209,8 @@ pub struct SentryV1alpha1MonitorAtProviderProjectAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`MonitorForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorForProvider {
     ///Alert rule configuration created alongside the monitor.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -12908,14 +11238,8 @@ pub struct SentryV1alpha1MonitorForProvider {
     pub status: SentryV1alpha1MonitorForProviderStatus,
 }
 ///`MonitorForProviderAlertRule`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorForProviderAlertRule {
     ///Name of the environment
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -12926,17 +11250,8 @@ pub struct SentryV1alpha1MonitorForProviderAlertRule {
     pub targets: ::std::vec::Vec<SentryV1alpha1MonitorForProviderAlertRuleTargetsItem>,
 }
 ///Name of the environment
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1MonitorForProviderAlertRuleEnvironment(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1MonitorForProviderAlertRuleEnvironment {
@@ -12956,10 +11271,7 @@ impl ::std::str::FromStr for SentryV1alpha1MonitorForProviderAlertRuleEnvironmen
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str>
@@ -12968,7 +11280,10 @@ for SentryV1alpha1MonitorForProviderAlertRuleEnvironment {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -12977,7 +11292,7 @@ for SentryV1alpha1MonitorForProviderAlertRuleEnvironment {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de>
@@ -12986,22 +11301,17 @@ for SentryV1alpha1MonitorForProviderAlertRuleEnvironment {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`MonitorForProviderAlertRuleTargetsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorForProviderAlertRuleTargetsItem {
     ///ID of target object
     pub target_identifier: i64,
@@ -13009,14 +11319,8 @@ pub struct SentryV1alpha1MonitorForProviderAlertRuleTargetsItem {
     pub target_type: ::std::string::String,
 }
 ///`MonitorForProviderConfig`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1MonitorForProviderConfig {
     ///How long (in minutes) after the expected checkin time will we wait until we consider the checkin to have been missed.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -13647,6 +11951,7 @@ pub struct SentryV1alpha1MonitorForProviderConfig {
 
 * `crontab`
 * `interval`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -13657,8 +11962,7 @@ pub struct SentryV1alpha1MonitorForProviderConfig {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1MonitorForProviderConfigScheduleType {
     #[serde(rename = "crontab")]
@@ -13705,17 +12009,8 @@ for SentryV1alpha1MonitorForProviderConfigScheduleType {
     }
 }
 ///Name of the monitor. Used for notifications. If not set the slug will be derived from your monitor name.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1MonitorForProviderName(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1MonitorForProviderName {
@@ -13735,10 +12030,7 @@ impl ::std::str::FromStr for SentryV1alpha1MonitorForProviderName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 128usize {
-            return Err("longer than 128 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1MonitorForProviderName {
@@ -13746,7 +12038,10 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1MonitorForProviderName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 128usize {
+            return Err("longer than 128 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -13755,7 +12050,7 @@ for SentryV1alpha1MonitorForProviderName {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1MonitorForProviderName {
@@ -13763,25 +12058,17 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1MonitorForProviderName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Uniquely identifies your monitor within your organization. Changing this slug will require updates to any instrumented check-in calls.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1MonitorForProviderSlug(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1MonitorForProviderSlug {
@@ -13801,15 +12088,7 @@ impl ::std::str::FromStr for SentryV1alpha1MonitorForProviderSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1MonitorForProviderSlug {
@@ -13817,7 +12096,15 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1MonitorForProviderSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -13826,7 +12113,7 @@ for SentryV1alpha1MonitorForProviderSlug {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1MonitorForProviderSlug {
@@ -13834,8 +12121,9 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1MonitorForProviderSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -13845,6 +12133,7 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1MonitorForProviderSlug {
 
 * `active`
 * `disabled`*/
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -13855,8 +12144,7 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1MonitorForProviderSlug {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1MonitorForProviderStatus {
     #[serde(rename = "active")]
@@ -13907,15 +12195,8 @@ impl ::std::default::Default for SentryV1alpha1MonitorForProviderStatus {
     }
 }
 ///`OrganizationAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1OrganizationAtProvider {
     #[serde(
         rename = "dateCreated",
@@ -13940,29 +12221,15 @@ pub struct SentryV1alpha1OrganizationAtProvider {
     pub slug: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1OrganizationForProvider {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub name: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProvider {
     #[serde(
         rename = "dateCreated",
@@ -14043,14 +12310,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProvider {
     pub user: ::std::option::Option<SentryV1alpha1OrganizationMemberAtProviderUser>,
 }
 ///`OrganizationMemberAtProviderExternalUsersItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProviderExternalUsersItem {
     #[serde(
         rename = "externalId",
@@ -14069,14 +12330,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProviderExternalUsersItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberAtProviderFlags`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProviderFlags {
     #[serde(rename = "idp:provisioned")]
     pub idp_provisioned: bool,
@@ -14092,14 +12347,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProviderFlags {
     pub sso_linked: bool,
 }
 ///`OrganizationMemberAtProviderOrgRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProviderOrgRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -14118,14 +12367,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProviderOrgRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationMemberAtProviderTeamRoleListItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProviderTeamRoleListItem {
     pub allowed: bool,
     pub desc: ::std::string::String,
@@ -14142,14 +12385,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProviderTeamRoleListItem {
     pub scopes: ::std::vec::Vec<::std::string::String>,
 }
 ///`OrganizationMemberAtProviderTeamRolesItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProviderTeamRolesItem {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub role: ::std::option::Option<::std::string::String>,
@@ -14157,15 +12394,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProviderTeamRolesItem {
     pub team_slug: ::std::string::String,
 }
 ///The Sentry user; unset until the invite is accepted.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberAtProviderUser {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -14177,14 +12407,8 @@ pub struct SentryV1alpha1OrganizationMemberAtProviderUser {
     pub username: ::std::option::Option<::std::string::String>,
 }
 ///`OrganizationMemberForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberForProvider {
     ///The email address to send the invitation to.
     pub email: SentryV1alpha1OrganizationMemberForProviderEmail,
@@ -14219,17 +12443,8 @@ pub struct SentryV1alpha1OrganizationMemberForProvider {
     >,
 }
 ///The email address to send the invitation to.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1OrganizationMemberForProviderEmail(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1OrganizationMemberForProviderEmail {
@@ -14249,10 +12464,7 @@ impl ::std::str::FromStr for SentryV1alpha1OrganizationMemberForProviderEmail {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 75usize {
-            return Err("longer than 75 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1OrganizationMemberForProviderEmail {
@@ -14260,7 +12472,10 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1OrganizationMemberForProvid
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 75usize {
+            return Err("longer than 75 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -14269,7 +12484,7 @@ for SentryV1alpha1OrganizationMemberForProviderEmail {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de>
@@ -14278,8 +12493,9 @@ for SentryV1alpha1OrganizationMemberForProviderEmail {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -14298,6 +12514,7 @@ for SentryV1alpha1OrganizationMemberForProviderEmail {
         They automatically assume the Team Admin role for teams they join.
         Note: This role can no longer be assigned in Business and Enterprise plans. Use `TeamRoles` instead.
         */
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -14308,8 +12525,7 @@ for SentryV1alpha1OrganizationMemberForProviderEmail {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1OrganizationMemberForProviderOrgRole {
     #[serde(rename = "billing")]
@@ -14373,15 +12589,8 @@ impl ::std::default::Default for SentryV1alpha1OrganizationMemberForProviderOrgR
     }
 }
 ///A team the member is on.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberForProviderTeamRolesItem {
     ///Team role; unset keeps the role Sentry assigns.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -14397,6 +12606,7 @@ pub struct SentryV1alpha1OrganizationMemberForProviderTeamRolesItem {
     pub team_slug: ::std::option::Option<::std::string::String>,
 }
 ///Team role; unset keeps the role Sentry assigns.
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -14407,8 +12617,7 @@ pub struct SentryV1alpha1OrganizationMemberForProviderTeamRolesItem {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1OrganizationMemberForProviderTeamRolesItemRole {
     #[serde(rename = "contributor")]
@@ -14457,27 +12666,14 @@ for SentryV1alpha1OrganizationMemberForProviderTeamRolesItemRole {
     }
 }
 ///A reference to an object of kind `Team` in the namespace of the resource holding the reference; sets `teamSlug`.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1OrganizationMemberForProviderTeamRolesItemTeamRef {
     pub name: ::std::string::String,
 }
 ///`ProjectAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1ProjectAtProvider {
     #[serde(
         rename = "dateCreated",
@@ -14503,28 +12699,16 @@ pub struct SentryV1alpha1ProjectAtProvider {
     pub teams: ::std::vec::Vec<SentryV1alpha1ProjectAtProviderTeamsItem>,
 }
 ///`ProjectAtProviderTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectAtProviderTeamsItem {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
     pub slug: ::std::string::String,
 }
 ///`ProjectForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectForProvider {
     /**
 Defaults to true where the behavior is to alert the user on every new
@@ -14544,17 +12728,8 @@ their own alerts to be notified of new issues.
     pub slug: ::std::option::Option<SentryV1alpha1ProjectForProviderSlug>,
 }
 ///The name for the project.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1ProjectForProviderName(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1ProjectForProviderName {
@@ -14574,10 +12749,7 @@ impl ::std::str::FromStr for SentryV1alpha1ProjectForProviderName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1ProjectForProviderName {
@@ -14585,7 +12757,10 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1ProjectForProviderName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -14594,7 +12769,7 @@ for SentryV1alpha1ProjectForProviderName {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectForProviderName {
@@ -14602,8 +12777,9 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectForProviderName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -14611,17 +12787,8 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectForProviderName {
 }
 /**Uniquely identifies a project and is used for the interface.
         If not provided, it is automatically generated from the name.*/
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1ProjectForProviderSlug(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1ProjectForProviderSlug {
@@ -14641,15 +12808,7 @@ impl ::std::str::FromStr for SentryV1alpha1ProjectForProviderSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 100usize {
-            return Err("longer than 100 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1ProjectForProviderSlug {
@@ -14657,7 +12816,15 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1ProjectForProviderSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 100usize {
+            return Err("longer than 100 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -14666,7 +12833,7 @@ for SentryV1alpha1ProjectForProviderSlug {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectForProviderSlug {
@@ -14674,23 +12841,17 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectForProviderSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`ProjectKeyAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyAtProvider {
     #[serde(
         rename = "browserSdk",
@@ -14740,26 +12901,14 @@ pub struct SentryV1alpha1ProjectKeyAtProvider {
     pub use_case: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectKeyAtProviderBrowserSdk`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyAtProviderBrowserSdk {
     pub choices: ::std::vec::Vec<::std::vec::Vec<::std::string::String>>,
 }
 ///`ProjectKeyAtProviderDsn`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyAtProviderDsn {
     pub cdn: ::std::string::String,
     pub crons: ::std::string::String,
@@ -14775,14 +12924,8 @@ pub struct SentryV1alpha1ProjectKeyAtProviderDsn {
     pub unreal: ::std::string::String,
 }
 ///`ProjectKeyAtProviderDynamicSdkLoaderOptions`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyAtProviderDynamicSdkLoaderOptions {
     #[serde(rename = "hasDebug")]
     pub has_debug: bool,
@@ -14796,27 +12939,15 @@ pub struct SentryV1alpha1ProjectKeyAtProviderDynamicSdkLoaderOptions {
     pub has_replay: bool,
 }
 ///`ProjectKeyAtProviderRateLimit`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyAtProviderRateLimit {
     pub count: i64,
     pub window: i64,
 }
 ///`ProjectKeyForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyForProvider {
     ///The optional name of the key. If not provided it will be automatically generated.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -14843,17 +12974,8 @@ impl ::std::default::Default for SentryV1alpha1ProjectKeyForProvider {
     }
 }
 ///The optional name of the key. If not provided it will be automatically generated.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1ProjectKeyForProviderName(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1ProjectKeyForProviderName {
@@ -14873,10 +12995,7 @@ impl ::std::str::FromStr for SentryV1alpha1ProjectKeyForProviderName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1ProjectKeyForProviderName {
@@ -14884,7 +13003,10 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1ProjectKeyForProviderName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -14893,7 +13015,7 @@ for SentryV1alpha1ProjectKeyForProviderName {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectKeyForProviderName {
@@ -14901,8 +13023,9 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1ProjectKeyForProviderName 
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -14918,15 +13041,8 @@ disable entirely set `rateLimit` to null.
     }
 }
 ```*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1ProjectKeyForProviderRateLimit {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub count: ::std::option::Option<u64>,
@@ -14934,6 +13050,7 @@ pub struct SentryV1alpha1ProjectKeyForProviderRateLimit {
     pub window: ::std::option::Option<i64>,
 }
 #[doc = "* `user`\n* `profiling`\n* `tempest`\n* `demo`"]
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -14944,8 +13061,7 @@ pub struct SentryV1alpha1ProjectKeyForProviderRateLimit {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1ProjectKeyForProviderUseCase {
     #[serde(rename = "user")]
@@ -15004,15 +13120,8 @@ impl ::std::default::Default for SentryV1alpha1ProjectKeyForProviderUseCase {
     }
 }
 ///`ProjectTeamAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1ProjectTeamAtProvider {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub access: ::std::vec::Vec<::std::string::String>,
@@ -15052,15 +13161,8 @@ pub struct SentryV1alpha1ProjectTeamAtProvider {
     pub team_role: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectTeamAtProviderAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1ProjectTeamAtProviderAvatar {
     #[serde(
         rename = "avatarType",
@@ -15079,27 +13181,13 @@ pub struct SentryV1alpha1ProjectTeamAtProviderAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`ProjectTeamForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct SentryV1alpha1ProjectTeamForProvider {}
 ///`ServiceHookAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1ServiceHookAtProvider {
     #[serde(
         rename = "dateCreated",
@@ -15116,14 +13204,8 @@ pub struct SentryV1alpha1ServiceHookAtProvider {
     pub url: ::std::option::Option<::std::string::String>,
 }
 ///`ServiceHookForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1ServiceHookForProvider {
     ///The events to subscribe to.
     pub events: ::std::vec::Vec<::std::string::String>,
@@ -15131,15 +13213,8 @@ pub struct SentryV1alpha1ServiceHookForProvider {
     pub url: ::std::string::String,
 }
 ///`TeamAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1TeamAtProvider {
     #[serde(
         rename = "dateCreated",
@@ -15161,15 +13236,8 @@ pub struct SentryV1alpha1TeamAtProvider {
     pub slug: ::std::option::Option<::std::string::String>,
 }
 ///`TeamForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1TeamForProvider {
     #[doc = "**`[DEPRECATED]`** The name for the team. If not provided, it is\n        automatically generated from the slug"]
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -15180,17 +13248,8 @@ pub struct SentryV1alpha1TeamForProvider {
     pub slug: ::std::option::Option<SentryV1alpha1TeamForProviderSlug>,
 }
 #[doc = "**`[DEPRECATED]`** The name for the team. If not provided, it is\n        automatically generated from the slug"]
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1TeamForProviderName(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1TeamForProviderName {
@@ -15209,10 +13268,7 @@ impl ::std::str::FromStr for SentryV1alpha1TeamForProviderName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1TeamForProviderName {
@@ -15220,7 +13276,10 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1TeamForProviderName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -15229,7 +13288,7 @@ for SentryV1alpha1TeamForProviderName {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1TeamForProviderName {
@@ -15237,8 +13296,9 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1TeamForProviderName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -15246,17 +13306,8 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1TeamForProviderName {
 }
 /**Uniquely identifies a team and is used for the interface. If not
         provided, it is automatically generated from the name.*/
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct SentryV1alpha1TeamForProviderSlug(::std::string::String);
 impl ::std::ops::Deref for SentryV1alpha1TeamForProviderSlug {
@@ -15275,15 +13326,7 @@ impl ::std::str::FromStr for SentryV1alpha1TeamForProviderSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for SentryV1alpha1TeamForProviderSlug {
@@ -15291,7 +13334,15 @@ impl ::std::convert::TryFrom<&str> for SentryV1alpha1TeamForProviderSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String>
@@ -15300,7 +13351,7 @@ for SentryV1alpha1TeamForProviderSlug {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1TeamForProviderSlug {
@@ -15308,23 +13359,17 @@ impl<'de> ::serde::Deserialize<'de> for SentryV1alpha1TeamForProviderSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`TeamMembershipAtProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1TeamMembershipAtProvider {
     #[serde(
         rename = "dateCreated",
@@ -15376,14 +13421,8 @@ pub struct SentryV1alpha1TeamMembershipAtProvider {
     pub user: ::std::option::Option<SentryV1alpha1TeamMembershipAtProviderUser>,
 }
 ///`TeamMembershipAtProviderExternalUsersItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1TeamMembershipAtProviderExternalUsersItem {
     #[serde(
         rename = "externalId",
@@ -15402,14 +13441,8 @@ pub struct SentryV1alpha1TeamMembershipAtProviderExternalUsersItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipAtProviderFlags`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct SentryV1alpha1TeamMembershipAtProviderFlags {
     #[serde(rename = "idp:provisioned")]
     pub idp_provisioned: bool,
@@ -15425,15 +13458,8 @@ pub struct SentryV1alpha1TeamMembershipAtProviderFlags {
     pub sso_linked: bool,
 }
 ///The Sentry user; unset until the invite is accepted.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1TeamMembershipAtProviderUser {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -15445,15 +13471,8 @@ pub struct SentryV1alpha1TeamMembershipAtProviderUser {
     pub username: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipForProvider`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct SentryV1alpha1TeamMembershipForProvider {
     ///Team role; unset keeps the role Sentry assigns.
     #[serde(rename = "teamRole", skip_serializing_if = "::std::option::Option::is_none")]
@@ -15462,6 +13481,7 @@ pub struct SentryV1alpha1TeamMembershipForProvider {
     >,
 }
 ///Team role; unset keeps the role Sentry assigns.
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -15472,8 +13492,7 @@ pub struct SentryV1alpha1TeamMembershipForProvider {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum SentryV1alpha1TeamMembershipForProviderTeamRole {
     #[serde(rename = "contributor")]
@@ -15519,14 +13538,8 @@ for SentryV1alpha1TeamMembershipForProviderTeamRole {
     }
 }
 ///`ServiceHookCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ServiceHookCreateRequest {
     ///The events to subscribe to.
     pub events: ::std::vec::Vec<::std::string::String>,
@@ -15534,14 +13547,8 @@ pub struct ServiceHookCreateRequest {
     pub url: ::std::string::String,
 }
 ///`ServiceHookCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ServiceHookCreateResponse {
     #[serde(rename = "dateCreated")]
     pub date_created: ::std::string::String,
@@ -15552,14 +13559,8 @@ pub struct ServiceHookCreateResponse {
     pub url: ::std::string::String,
 }
 ///`ServiceHookObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ServiceHookObserveResponse {
     #[serde(rename = "dateCreated")]
     pub date_created: ::std::string::String,
@@ -15570,14 +13571,8 @@ pub struct ServiceHookObserveResponse {
     pub url: ::std::string::String,
 }
 ///`ServiceHookUpdateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ServiceHookUpdateRequest {
     ///The events to subscribe to.
     pub events: ::std::vec::Vec<::std::string::String>,
@@ -15585,14 +13580,8 @@ pub struct ServiceHookUpdateRequest {
     pub url: ::std::string::String,
 }
 ///`ServiceHookUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct ServiceHookUpdateResponse {
     #[serde(rename = "dateCreated")]
     pub date_created: ::std::string::String,
@@ -15603,15 +13592,8 @@ pub struct ServiceHookUpdateResponse {
     pub url: ::std::string::String,
 }
 ///`TeamCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamCreateRequest {
     #[doc = "**`[DEPRECATED]`** The name for the team. If not provided, it is\n        automatically generated from the slug"]
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -15622,17 +13604,8 @@ pub struct TeamCreateRequest {
     pub slug: ::std::option::Option<TeamCreateRequestSlug>,
 }
 #[doc = "**`[DEPRECATED]`** The name for the team. If not provided, it is\n        automatically generated from the slug"]
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct TeamCreateRequestName(::std::string::String);
 impl ::std::ops::Deref for TeamCreateRequestName {
@@ -15651,10 +13624,7 @@ impl ::std::str::FromStr for TeamCreateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for TeamCreateRequestName {
@@ -15662,7 +13632,10 @@ impl ::std::convert::TryFrom<&str> for TeamCreateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for TeamCreateRequestName {
@@ -15670,7 +13643,7 @@ impl ::std::convert::TryFrom<::std::string::String> for TeamCreateRequestName {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for TeamCreateRequestName {
@@ -15678,8 +13651,9 @@ impl<'de> ::serde::Deserialize<'de> for TeamCreateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
@@ -15687,17 +13661,8 @@ impl<'de> ::serde::Deserialize<'de> for TeamCreateRequestName {
 }
 /**Uniquely identifies a team and is used for the interface. If not
         provided, it is automatically generated from the name.*/
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct TeamCreateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for TeamCreateRequestSlug {
@@ -15716,15 +13681,7 @@ impl ::std::str::FromStr for TeamCreateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for TeamCreateRequestSlug {
@@ -15732,7 +13689,15 @@ impl ::std::convert::TryFrom<&str> for TeamCreateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for TeamCreateRequestSlug {
@@ -15740,7 +13705,7 @@ impl ::std::convert::TryFrom<::std::string::String> for TeamCreateRequestSlug {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for TeamCreateRequestSlug {
@@ -15748,22 +13713,17 @@ impl<'de> ::serde::Deserialize<'de> for TeamCreateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`TeamCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponse {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: TeamCreateResponseAvatar,
@@ -15795,15 +13755,8 @@ pub struct TeamCreateResponse {
     pub team_role: ::std::option::Option<::std::string::String>,
 }
 ///`TeamCreateResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamCreateResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -15822,14 +13775,8 @@ pub struct TeamCreateResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`TeamCreateResponseExternalTeamsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponseExternalTeamsItem {
     #[serde(
         rename = "externalId",
@@ -15848,14 +13795,8 @@ pub struct TeamCreateResponseExternalTeamsItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`TeamCreateResponseOrganization`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponseOrganization {
     #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
     pub access: ::std::vec::Vec<::std::string::String>,
@@ -15871,7 +13812,7 @@ pub struct TeamCreateResponseOrganization {
     #[serde(
         rename = "extraOptions",
         default,
-        skip_serializing_if = ":: std :: collections :: HashMap::is_empty"
+        skip_serializing_if = "::std::collections::HashMap::is_empty"
     )]
     pub extra_options: ::std::collections::HashMap<
         ::std::string::String,
@@ -15900,15 +13841,8 @@ pub struct TeamCreateResponseOrganization {
     pub status: TeamCreateResponseOrganizationStatus,
 }
 ///`TeamCreateResponseOrganizationAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamCreateResponseOrganizationAvatar {
     #[serde(
         rename = "avatarType",
@@ -15927,14 +13861,8 @@ pub struct TeamCreateResponseOrganizationAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`TeamCreateResponseOrganizationLinks`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponseOrganizationLinks {
     #[serde(rename = "organizationUrl")]
     pub organization_url: ::std::string::String,
@@ -15942,14 +13870,8 @@ pub struct TeamCreateResponseOrganizationLinks {
     pub region_url: ::std::string::String,
 }
 ///`TeamCreateResponseOrganizationOnboardingTasksItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponseOrganizationOnboardingTasksItem {
     #[serde(rename = "completionSeen", default)]
     pub completion_seen: ::std::option::Option<
@@ -15963,27 +13885,15 @@ pub struct TeamCreateResponseOrganizationOnboardingTasksItem {
     pub task: ::std::option::Option<::std::string::String>,
 }
 ///`TeamCreateResponseOrganizationStatus`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponseOrganizationStatus {
     pub id: ::std::string::String,
     pub name: ::std::string::String,
 }
 ///`TeamCreateResponseProjectsItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamCreateResponseProjectsItem {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: TeamCreateResponseProjectsItemAvatar,
@@ -16065,15 +13975,8 @@ pub struct TeamCreateResponseProjectsItem {
     pub transaction_stats: ::std::option::Option<::serde_json::Value>,
 }
 ///`TeamCreateResponseProjectsItemAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamCreateResponseProjectsItemAvatar {
     #[serde(
         rename = "avatarType",
@@ -16092,15 +13995,8 @@ pub struct TeamCreateResponseProjectsItemAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipCreateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 #[serde(deny_unknown_fields)]
 pub struct TeamMembershipCreateRequest {
     ///Team role; unset keeps the role Sentry assigns.
@@ -16108,6 +14004,7 @@ pub struct TeamMembershipCreateRequest {
     pub team_role: ::std::option::Option<TeamMembershipCreateRequestTeamRole>,
 }
 ///Team role; unset keeps the role Sentry assigns.
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -16118,8 +14015,7 @@ pub struct TeamMembershipCreateRequest {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum TeamMembershipCreateRequestTeamRole {
     #[serde(rename = "contributor")]
@@ -16165,14 +14061,8 @@ for TeamMembershipCreateRequestTeamRole {
     }
 }
 ///`TeamMembershipCreateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamMembershipCreateResponse {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: TeamMembershipCreateResponseAvatar,
@@ -16194,15 +14084,8 @@ pub struct TeamMembershipCreateResponse {
     pub team_role: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipCreateResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamMembershipCreateResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -16221,14 +14104,8 @@ pub struct TeamMembershipCreateResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipDeleteResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamMembershipDeleteResponse {
     pub access: ::std::vec::Vec<::std::string::String>,
     pub avatar: TeamMembershipDeleteResponseAvatar,
@@ -16250,15 +14127,8 @@ pub struct TeamMembershipDeleteResponse {
     pub team_role: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipDeleteResponseAvatar`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamMembershipDeleteResponseAvatar {
     #[serde(
         rename = "avatarType",
@@ -16277,14 +14147,8 @@ pub struct TeamMembershipDeleteResponseAvatar {
     pub avatar_uuid: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 #[serde(transparent)]
 pub struct TeamMembershipObserveResponse(
     pub ::std::vec::Vec<TeamMembershipObserveResponseItem>,
@@ -16308,14 +14172,8 @@ for TeamMembershipObserveResponse {
     }
 }
 ///`TeamMembershipObserveResponseItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamMembershipObserveResponseItem {
     #[serde(rename = "dateCreated")]
     pub date_created: ::chrono::DateTime<::chrono::offset::Utc>,
@@ -16352,14 +14210,8 @@ pub struct TeamMembershipObserveResponseItem {
     pub user: ::std::option::Option<TeamMembershipObserveResponseItemUser>,
 }
 ///`TeamMembershipObserveResponseItemExternalUsersItem`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamMembershipObserveResponseItemExternalUsersItem {
     #[serde(
         rename = "externalId",
@@ -16378,14 +14230,8 @@ pub struct TeamMembershipObserveResponseItemExternalUsersItem {
     pub user_id: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipObserveResponseItemFlags`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamMembershipObserveResponseItemFlags {
     #[serde(rename = "idp:provisioned")]
     pub idp_provisioned: bool,
@@ -16401,15 +14247,8 @@ pub struct TeamMembershipObserveResponseItemFlags {
     pub sso_linked: bool,
 }
 ///The Sentry user; unset until the invite is accepted.
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamMembershipObserveResponseItemUser {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub email: ::std::option::Option<::std::string::String>,
@@ -16421,21 +14260,15 @@ pub struct TeamMembershipObserveResponseItemUser {
     pub username: ::std::option::Option<::std::string::String>,
 }
 ///`TeamMembershipUpdateRequest`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Default,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
 pub struct TeamMembershipUpdateRequest {
     ///Team role; unset keeps the role Sentry assigns.
     #[serde(rename = "teamRole", skip_serializing_if = "::std::option::Option::is_none")]
     pub team_role: ::std::option::Option<TeamMembershipUpdateRequestTeamRole>,
 }
 ///Team role; unset keeps the role Sentry assigns.
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -16446,8 +14279,7 @@ pub struct TeamMembershipUpdateRequest {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum TeamMembershipUpdateRequestTeamRole {
     #[serde(rename = "contributor")]
@@ -16493,14 +14325,8 @@ for TeamMembershipUpdateRequestTeamRole {
     }
 }
 ///`TeamMembershipUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamMembershipUpdateResponse {
     #[serde(rename = "isActive")]
     pub is_active: bool,
@@ -16508,6 +14334,7 @@ pub struct TeamMembershipUpdateResponse {
     pub team_role: TeamMembershipUpdateResponseTeamRole,
 }
 ///`TeamMembershipUpdateResponseTeamRole`
+#[derive(::schemars::JsonSchema)]
 #[derive(
     ::serde::Deserialize,
     ::serde::Serialize,
@@ -16518,8 +14345,7 @@ pub struct TeamMembershipUpdateResponse {
     Hash,
     Ord,
     PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
+    PartialOrd
 )]
 pub enum TeamMembershipUpdateResponseTeamRole {
     #[serde(rename = "contributor")]
@@ -16565,14 +14391,8 @@ for TeamMembershipUpdateResponseTeamRole {
     }
 }
 ///`TeamObserveResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamObserveResponse {
     #[serde(
         rename = "dateCreated",
@@ -16593,14 +14413,8 @@ pub struct TeamObserveResponse {
 /**Allows parameters to be defined in snake case, but passed as camel case.
 
 Errors are output in camel case.*/
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamUpdateRequest {
     ///The name of the team.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
@@ -16609,17 +14423,8 @@ pub struct TeamUpdateRequest {
     pub slug: TeamUpdateRequestSlug,
 }
 ///The name of the team.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct TeamUpdateRequestName(::std::string::String);
 impl ::std::ops::Deref for TeamUpdateRequestName {
@@ -16638,10 +14443,7 @@ impl ::std::str::FromStr for TeamUpdateRequestName {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 64usize {
-            return Err("longer than 64 characters".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for TeamUpdateRequestName {
@@ -16649,7 +14451,10 @@ impl ::std::convert::TryFrom<&str> for TeamUpdateRequestName {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 64usize {
+            return Err("longer than 64 characters".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for TeamUpdateRequestName {
@@ -16657,7 +14462,7 @@ impl ::std::convert::TryFrom<::std::string::String> for TeamUpdateRequestName {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for TeamUpdateRequestName {
@@ -16665,25 +14470,17 @@ impl<'de> ::serde::Deserialize<'de> for TeamUpdateRequestName {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///Uniquely identifies a team. This is must be available.
-#[derive(
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    Eq,
-    Hash,
-    Ord,
-    PartialEq,
-    PartialOrd,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 #[serde(transparent)]
 pub struct TeamUpdateRequestSlug(::std::string::String);
 impl ::std::ops::Deref for TeamUpdateRequestSlug {
@@ -16702,15 +14499,7 @@ impl ::std::str::FromStr for TeamUpdateRequestSlug {
     fn from_str(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        if value.chars().count() > 50usize {
-            return Err("longer than 50 characters".into());
-        }
-        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
-        { ::regress::Regex::new("^(?![0-9]+$)[a-z0-9_\\-]+$").unwrap() });
-        if PATTERN.find(value).is_none() {
-            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
-        }
-        Ok(Self(value.to_string()))
+        ::std::convert::TryFrom::try_from(value)
     }
 }
 impl ::std::convert::TryFrom<&str> for TeamUpdateRequestSlug {
@@ -16718,7 +14507,15 @@ impl ::std::convert::TryFrom<&str> for TeamUpdateRequestSlug {
     fn try_from(
         value: &str,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        if value.chars().count() > 50usize {
+            return Err("longer than 50 characters".into());
+        }
+        static PATTERN: ::std::sync::LazyLock<::regress::Regex> = ::std::sync::LazyLock::new(||
+        { ::regress::Regex::with_flags("^(?![0-9]+$)[a-z0-9_\\-]+$", "u").unwrap() });
+        if PATTERN.find(value).is_none() {
+            return Err("doesn't match pattern \"^(?![0-9]+$)[a-z0-9_\\-]+$\"".into());
+        }
+        Ok(Self(value.to_string()))
     }
 }
 impl ::std::convert::TryFrom<::std::string::String> for TeamUpdateRequestSlug {
@@ -16726,7 +14523,7 @@ impl ::std::convert::TryFrom<::std::string::String> for TeamUpdateRequestSlug {
     fn try_from(
         value: ::std::string::String,
     ) -> ::std::result::Result<Self, self::error::ConversionError> {
-        value.parse()
+        ::std::convert::TryFrom::try_from(value.as_str())
     }
 }
 impl<'de> ::serde::Deserialize<'de> for TeamUpdateRequestSlug {
@@ -16734,22 +14531,17 @@ impl<'de> ::serde::Deserialize<'de> for TeamUpdateRequestSlug {
     where
         D: ::serde::Deserializer<'de>,
     {
-        ::std::string::String::deserialize(deserializer)?
-            .parse()
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
     }
 }
 ///`TeamUpdateResponse`
-#[derive(
-    ::serde::Deserialize,
-    ::serde::Serialize,
-    Clone,
-    Debug,
-    PartialEq,
-    schemars::JsonSchema
-)]
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
 pub struct TeamUpdateResponse {
     #[serde(
         rename = "dateCreated",
