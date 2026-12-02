@@ -5,7 +5,7 @@ ARG RUST_VERSION=1.97
 
 FROM rust:${RUST_VERSION}-alpine AS chef
 RUN apk add --no-cache build-base cmake perl ca-certificates \
-    && cargo install cargo-chef --locked
+    && cargo install cargo-chef cargo-auditable --locked
 WORKDIR /src
 
 FROM chef AS planner
@@ -18,7 +18,7 @@ RUN test -n "$PROVIDER" || (echo "--build-arg PROVIDER=<name> is required" && ex
 COPY --from=planner /src/recipe.json recipe.json
 RUN cargo chef cook --locked --release -p "${PROVIDER}-provider" --recipe-path recipe.json
 COPY . .
-RUN cargo build --locked --release -p "${PROVIDER}-provider" --bin "koof-${PROVIDER}" \
+RUN cargo auditable build --locked --release -p "${PROVIDER}-provider" --bin "koof-${PROVIDER}" \
     && cp "target/release/koof-${PROVIDER}" /provider \
     && ! readelf -d /provider | grep -q NEEDED
 
