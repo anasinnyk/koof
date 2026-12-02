@@ -23,9 +23,9 @@ const RECORD_RETRY: RetryPolicy = RetryPolicy {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct CreateState {
-    pub pending: Option<jiff::Timestamp>,
-    pub succeeded: Option<jiff::Timestamp>,
-    pub failed: Option<jiff::Timestamp>,
+    pub pending: Option<k8s_openapi::jiff::Timestamp>,
+    pub succeeded: Option<k8s_openapi::jiff::Timestamp>,
+    pub failed: Option<k8s_openapi::jiff::Timestamp>,
 }
 
 impl CreateState {
@@ -36,7 +36,7 @@ impl CreateState {
         let timestamp = |name: &str| {
             annotations
                 .get(&descriptor.annotation(name))
-                .and_then(|value| value.parse::<jiff::Timestamp>().ok())
+                .and_then(|value| value.parse::<k8s_openapi::jiff::Timestamp>().ok())
         };
         Self {
             pending: timestamp(CREATE_PENDING),
@@ -54,7 +54,7 @@ impl CreateState {
     }
 
     #[must_use]
-    pub fn recently_succeeded(&self, now: jiff::Timestamp) -> bool {
+    pub fn recently_succeeded(&self, now: k8s_openapi::jiff::Timestamp) -> bool {
         self.succeeded.is_some_and(|succeeded| {
             now.duration_since(succeeded)
                 .unsigned_abs()
@@ -110,7 +110,7 @@ fn annotations<R: ManagedResource>(values: &[(&str, Option<String>)]) -> Value {
 
 #[must_use]
 pub fn now() -> String {
-    jiff::Timestamp::now().to_string()
+    k8s_openapi::jiff::Timestamp::now().to_string()
 }
 
 #[cfg(test)]
@@ -118,7 +118,7 @@ mod tests {
     use super::*;
     use rstest::rstest;
 
-    fn at(time: &str) -> jiff::Timestamp {
+    fn at(time: &str) -> k8s_openapi::jiff::Timestamp {
         format!("2026-01-01T{time}Z").parse().expect("timestamp")
     }
 

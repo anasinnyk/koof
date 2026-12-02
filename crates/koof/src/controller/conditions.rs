@@ -99,7 +99,7 @@ pub fn set(
     let last_transition_time = previous
         .filter(|condition| condition.status == spec.status)
         .map_or_else(
-            || Time::from(jiff::Timestamp::now()),
+            || Time::from(k8s_openapi::jiff::Timestamp::now()),
             |condition| condition.last_transition_time.clone(),
         );
 
@@ -142,7 +142,11 @@ mod tests {
             reason: "Before".to_owned(),
             message: String::new(),
             observed_generation: Some(1),
-            last_transition_time: Time::from(since.parse::<jiff::Timestamp>().expect("timestamp")),
+            last_transition_time: Time::from(
+                since
+                    .parse::<k8s_openapi::jiff::Timestamp>()
+                    .expect("timestamp"),
+            ),
         }
     }
 
