@@ -36,4 +36,4 @@ typify = { version = "0.10.1", default-features = false }
 [dev-dependencies]
 insta = "1.43"
 pretty_assertions = "1"
-rstest = "0.28"
+rstest = "0.29"
