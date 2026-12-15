@@ -1,0 +1,95 @@
+overlay: 1.1.0
+info:
+  title: Cloudflare WorkerDomain
+  version: 0.0.1
+extends: ./cloudflare.yaml
+actions:
+  - target: $.components.schemas['workers_Domain'].required
+    remove: true
+
+  - target: $.components.schemas['workers_Domain']
+    update:
+      required: [hostname, service]
+      properties:
+        override_existing_origin:
+          description: Take over the hostname when it already has a DNS record or another custom domain. The API rejects a changed service with 409 Conflict without it.
+          type: boolean
+          default: true
+      x-kube-resource:
+        name: worker_domain
+        apiVersion: workers.cloudflare.kube.nas1k.dev/v1alpha1
+        kind: WorkerDomain
+        immutable: [hostname]
+
+        test:
+          forProvider:
+            hostname: app.example.com
+            service: app
+
+        identifiers:
+          external_id:
+            type: external_name
+
+        references:
+          zone:
+            from: spec.forProvider.zoneRef
+            target: zone
+
+        credentials:
+          securityScheme: api_token
+          source:
+            type: related
+            via: [zone, account]
+
+        fields:
+          mode: explicit
+          forProvider: [hostname, service, override_existing_origin]
+          atProvider: [id, hostname, service, zone_id, zone_name, cert_id]
+
+  - target: $.paths['/accounts/{account_id}/workers/domains/{domain_id}'].get
+    update:
+      x-kube-operation:
+        resource: worker_domain
+        lifecycle: observe
+        response:
+          path: result
+        pathParameters:
+          account_id:
+            type: related_identifier
+            via: [zone, account]
+            name: external_id
+          domain_id:
+            type: external_name
+
+  - target: $.paths['/accounts/{account_id}/workers/domains'].put
+    update:
+      x-kube-operation:
+        resource: worker_domain
+        lifecycle: [create, update]
+        request:
+          set:
+            zone_id:
+              type: related_identifier
+              via: [zone]
+              name: external_id
+        pathParameters:
+          account_id:
+            type: related_identifier
+            via: [zone, account]
+            name: external_id
+        result:
+          identifiers:
+            external_id: response.body.result.id
+
+  - target: $.paths['/accounts/{account_id}/workers/domains/{domain_id}'].delete
+    update:
+      x-kube-operation:
+        resource: worker_domain
+        lifecycle: delete
+        pathParameters:
+          account_id:
+            type: related_identifier
+            via: [zone, account]
+            name: external_id
+          domain_id:
+            type: external_name

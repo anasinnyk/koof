@@ -2,6 +2,7 @@ pub mod account;
 pub mod cluster_account;
 pub mod account_api_token;
 pub mod ip_list;
+pub mod ip_list_items;
 pub mod notification_policy;
 pub mod pages_domain;
 pub mod pages_project;
@@ -19,6 +20,10 @@ pub use crate::generated::types::CloudflareV1alpha1AccountForProviderName as Acc
 pub use crate::generated::types::CloudflareV1alpha1AccountForProviderSettings as AccountForProviderSettings;
 pub use crate::generated::types::CloudflareV1alpha1IpListAtProvider as IpListAtProvider;
 pub use crate::generated::types::CloudflareV1alpha1IpListForProvider as IpListForProvider;
+pub use crate::generated::types::CloudflareV1alpha1IpListItemsAtProvider as IpListItemsAtProvider;
+pub use crate::generated::types::CloudflareV1alpha1IpListItemsAtProviderItemsItem as IpListItemsAtProviderItemsItem;
+pub use crate::generated::types::CloudflareV1alpha1IpListItemsForProvider as IpListItemsForProvider;
+pub use crate::generated::types::CloudflareV1alpha1IpListItemsForProviderItemsItem as IpListItemsForProviderItemsItem;
 pub use crate::generated::types::CloudflareV1alpha1NotificationPolicyAtProvider as NotificationPolicyAtProvider;
 pub use crate::generated::types::CloudflareV1alpha1NotificationPolicyForProvider as NotificationPolicyForProvider;
 pub use crate::generated::types::CloudflareV1alpha1PagesDomainAtProvider as PagesDomainAtProvider;

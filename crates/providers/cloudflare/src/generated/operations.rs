@@ -496,6 +496,22 @@ impl koof::Operation for IpListUpdate {
     type Request = crate::generated::types::IpListUpdateRequest;
     type Response = crate::generated::types::ListsListResponseCollection;
 }
+pub struct IpListItemsObserve;
+impl koof::Operation for IpListItemsObserve {
+    const NAME: &'static str = "ip_list_items.observe";
+    const METHOD: reqwest::Method = reqwest::Method::GET;
+    const PATH: &'static str = "/accounts/{account_id}/rules/lists/{list_id}/items";
+    type Request = ();
+    type Response = crate::generated::types::ListsItemsListResponseCollection;
+}
+pub struct IpListItemsUpdate;
+impl koof::Operation for IpListItemsUpdate {
+    const NAME: &'static str = "ip_list_items.update";
+    const METHOD: reqwest::Method = reqwest::Method::PUT;
+    const PATH: &'static str = "/accounts/{account_id}/rules/lists/{list_id}/items";
+    type Request = crate::generated::types::ListsItemsUpdateRequestCollection;
+    type Response = crate::generated::types::ListsListsAsyncResponse;
+}
 pub struct KvNamespaceCreate;
 impl koof::Operation for KvNamespaceCreate {
     const NAME: &'static str = "kv_namespace.create";
@@ -1181,6 +1197,38 @@ impl koof::Operation for WarpConnectorUpdate {
     const PATH: &'static str = "/accounts/{account_id}/warp_connector/{tunnel_id}";
     type Request = crate::generated::types::WarpConnectorUpdateRequest;
     type Response = crate::generated::types::TunnelWarpConnectorResponseSingle;
+}
+pub struct WorkerDomainCreate;
+impl koof::Operation for WorkerDomainCreate {
+    const NAME: &'static str = "worker_domain.create";
+    const METHOD: reqwest::Method = reqwest::Method::PUT;
+    const PATH: &'static str = "/accounts/{account_id}/workers/domains";
+    type Request = crate::generated::types::WorkerDomainCreateRequest;
+    type Response = crate::generated::types::WorkerDomainCreateResponse;
+}
+pub struct WorkerDomainDelete;
+impl koof::Operation for WorkerDomainDelete {
+    const NAME: &'static str = "worker_domain.delete";
+    const METHOD: reqwest::Method = reqwest::Method::DELETE;
+    const PATH: &'static str = "/accounts/{account_id}/workers/domains/{domain_id}";
+    type Request = ();
+    type Response = crate::generated::types::WorkersApiResponseCommon;
+}
+pub struct WorkerDomainObserve;
+impl koof::Operation for WorkerDomainObserve {
+    const NAME: &'static str = "worker_domain.observe";
+    const METHOD: reqwest::Method = reqwest::Method::GET;
+    const PATH: &'static str = "/accounts/{account_id}/workers/domains/{domain_id}";
+    type Request = ();
+    type Response = crate::generated::types::WorkerDomainObserveResponse;
+}
+pub struct WorkerDomainUpdate;
+impl koof::Operation for WorkerDomainUpdate {
+    const NAME: &'static str = "worker_domain.update";
+    const METHOD: reqwest::Method = reqwest::Method::PUT;
+    const PATH: &'static str = "/accounts/{account_id}/workers/domains";
+    type Request = crate::generated::types::WorkerDomainCreateRequest;
+    type Response = crate::generated::types::WorkerDomainCreateResponse;
 }
 pub struct WorkerRouteCreate;
 impl koof::Operation for WorkerRouteCreate {

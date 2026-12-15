@@ -1,0 +1,111 @@
+# This file is generated from the x-kube-resource test fixtures. Do not edit manually.
+apiVersion: chainsaw.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: ip-list-items
+spec:
+  steps:
+  - name: create
+    try:
+    - apply:
+        resource:
+          apiVersion: v1
+          kind: Secret
+          metadata:
+            name: credentials
+          stringData:
+            token: fake-token
+    - apply:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: Account
+          metadata:
+            name: account
+          spec:
+            forProvider:
+              apiTokenSecretRef:
+                key: token
+                name: credentials
+              name: koof e2e
+    - apply:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPList
+          metadata:
+            name: ip-list
+          spec:
+            forProvider:
+              accountRef:
+                name: account
+              kind: ip
+              name: koof_e2e
+    - apply:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPListItems
+          metadata:
+            annotations:
+              cloudflare.kube.nas1k.dev/external-name: ($namespace)
+            name: ip-list-items
+          spec:
+            forProvider:
+              items:
+              - comment: koof e2e
+                ip: 192.0.2.1
+              listRef:
+                name: ip-list
+    - assert:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: Account
+          metadata:
+            name: account
+          status:
+            (conditions[?type == 'Ready']):
+            - status: 'True'
+    - assert:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPList
+          metadata:
+            name: ip-list
+          status:
+            (conditions[?type == 'Ready']):
+            - status: 'True'
+    - assert:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPListItems
+          metadata:
+            name: ip-list-items
+          status:
+            (conditions[?type == 'Ready']):
+            - status: 'True'
+  - name: update
+    try:
+    - patch:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPListItems
+          metadata:
+            name: ip-list-items
+          spec:
+            forProvider:
+              items:
+              - comment: koof e2e
+                ip: 192.0.2.1
+              - ip: 198.51.100.0/24
+    - assert:
+        resource:
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPListItems
+          metadata:
+            name: ip-list-items
+          status:
+            (conditions[?type == 'Synced']):
+            - status: 'True'
+            atProvider:
+              items:
+              - comment: koof e2e
+                ip: 192.0.2.1
+              - ip: 198.51.100.0/24

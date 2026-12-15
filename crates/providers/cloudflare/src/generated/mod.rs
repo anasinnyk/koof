@@ -35,6 +35,7 @@ pub fn controllers(app: koof::App) -> koof::App {
         .controller::<zones::v1alpha1::healthcheck::Healthcheck>()
         .controller::<storage::v1alpha1::hyperdrive::Hyperdrive>()
         .controller::<cloudflare::v1alpha1::ip_list::IPList>()
+        .controller::<cloudflare::v1alpha1::ip_list_items::IPListItems>()
         .controller::<storage::v1alpha1::kv_namespace::KVNamespace>()
         .controller::<loadbalancing::v1alpha1::lb_monitor::LoadBalancerMonitor>()
         .controller::<loadbalancing::v1alpha1::lb_pool::LoadBalancerPool>()
@@ -57,6 +58,7 @@ pub fn controllers(app: koof::App) -> koof::App {
         .controller::<storage::v1alpha1::vectorize_index::VectorizeIndex>()
         .controller::<zones::v1alpha1::waiting_room::WaitingRoom>()
         .controller::<zerotrust::v1alpha1::warp_connector::WarpConnector>()
+        .controller::<workers::v1alpha1::worker_domain::WorkerDomain>()
         .controller::<workers::v1alpha1::worker_route::WorkerRoute>()
         .controller::<cloudflare::v1alpha1::zone::Zone>()
         .controller::<zones::v1alpha1::zone_lockdown::ZoneLockdown>()
@@ -83,6 +85,7 @@ pub fn fake() -> koof::fake::Fake {
         .resource::<zones::v1alpha1::healthcheck::Healthcheck>()
         .resource::<storage::v1alpha1::hyperdrive::Hyperdrive>()
         .resource::<cloudflare::v1alpha1::ip_list::IPList>()
+        .resource::<cloudflare::v1alpha1::ip_list_items::IPListItems>()
         .resource::<storage::v1alpha1::kv_namespace::KVNamespace>()
         .resource::<loadbalancing::v1alpha1::lb_monitor::LoadBalancerMonitor>()
         .resource::<loadbalancing::v1alpha1::lb_pool::LoadBalancerPool>()
@@ -105,6 +108,7 @@ pub fn fake() -> koof::fake::Fake {
         .resource::<storage::v1alpha1::vectorize_index::VectorizeIndex>()
         .resource::<zones::v1alpha1::waiting_room::WaitingRoom>()
         .resource::<zerotrust::v1alpha1::warp_connector::WarpConnector>()
+        .resource::<workers::v1alpha1::worker_domain::WorkerDomain>()
         .resource::<workers::v1alpha1::worker_route::WorkerRoute>()
         .resource::<cloudflare::v1alpha1::zone::Zone>()
         .resource::<zones::v1alpha1::zone_lockdown::ZoneLockdown>()
@@ -139,8 +143,10 @@ pub fn crds() -> Vec<
         kube::CustomResourceExt > ::crd(), < zones::v1alpha1::healthcheck::Healthcheck as
         kube::CustomResourceExt > ::crd(), < storage::v1alpha1::hyperdrive::Hyperdrive as
         kube::CustomResourceExt > ::crd(), < cloudflare::v1alpha1::ip_list::IPList as
-        kube::CustomResourceExt > ::crd(), < storage::v1alpha1::kv_namespace::KVNamespace
-        as kube::CustomResourceExt > ::crd(), <
+        kube::CustomResourceExt > ::crd(), <
+        cloudflare::v1alpha1::ip_list_items::IPListItems as kube::CustomResourceExt >
+        ::crd(), < storage::v1alpha1::kv_namespace::KVNamespace as
+        kube::CustomResourceExt > ::crd(), <
         loadbalancing::v1alpha1::lb_monitor::LoadBalancerMonitor as
         kube::CustomResourceExt > ::crd(), <
         loadbalancing::v1alpha1::lb_pool::LoadBalancerPool as kube::CustomResourceExt >
@@ -171,8 +177,10 @@ pub fn crds() -> Vec<
         storage::v1alpha1::vectorize_index::VectorizeIndex as kube::CustomResourceExt >
         ::crd(), < zones::v1alpha1::waiting_room::WaitingRoom as kube::CustomResourceExt
         > ::crd(), < zerotrust::v1alpha1::warp_connector::WarpConnector as
-        kube::CustomResourceExt > ::crd(), < workers::v1alpha1::worker_route::WorkerRoute
-        as kube::CustomResourceExt > ::crd(), < cloudflare::v1alpha1::zone::Zone as
+        kube::CustomResourceExt > ::crd(), <
+        workers::v1alpha1::worker_domain::WorkerDomain as kube::CustomResourceExt >
+        ::crd(), < workers::v1alpha1::worker_route::WorkerRoute as
+        kube::CustomResourceExt > ::crd(), < cloudflare::v1alpha1::zone::Zone as
         kube::CustomResourceExt > ::crd(), < zones::v1alpha1::zone_lockdown::ZoneLockdown
         as kube::CustomResourceExt > ::crd(), < rulesets::v1alpha1::zone_ruleset::Ruleset
         as kube::CustomResourceExt > ::crd()
@@ -207,9 +215,10 @@ pub fn docs() -> Vec<koof::docs::ResourceDoc> {
         koof::docs::ResourceDoc::of:: < zones::v1alpha1::healthcheck::Healthcheck > (),
         koof::docs::ResourceDoc::of:: < storage::v1alpha1::hyperdrive::Hyperdrive > (),
         koof::docs::ResourceDoc::of:: < cloudflare::v1alpha1::ip_list::IPList > (),
-        koof::docs::ResourceDoc::of:: < storage::v1alpha1::kv_namespace::KVNamespace >
-        (), koof::docs::ResourceDoc::of:: <
-        loadbalancing::v1alpha1::lb_monitor::LoadBalancerMonitor > (),
+        koof::docs::ResourceDoc::of:: < cloudflare::v1alpha1::ip_list_items::IPListItems
+        > (), koof::docs::ResourceDoc::of:: <
+        storage::v1alpha1::kv_namespace::KVNamespace > (), koof::docs::ResourceDoc::of::
+        < loadbalancing::v1alpha1::lb_monitor::LoadBalancerMonitor > (),
         koof::docs::ResourceDoc::of:: <
         loadbalancing::v1alpha1::lb_pool::LoadBalancerPool > (),
         koof::docs::ResourceDoc::of:: <
@@ -241,8 +250,9 @@ pub fn docs() -> Vec<koof::docs::ResourceDoc> {
         koof::docs::ResourceDoc::of:: < zones::v1alpha1::waiting_room::WaitingRoom > (),
         koof::docs::ResourceDoc::of:: <
         zerotrust::v1alpha1::warp_connector::WarpConnector > (),
-        koof::docs::ResourceDoc::of:: < workers::v1alpha1::worker_route::WorkerRoute >
-        (), koof::docs::ResourceDoc::of:: < cloudflare::v1alpha1::zone::Zone > (),
+        koof::docs::ResourceDoc::of:: < workers::v1alpha1::worker_domain::WorkerDomain >
+        (), koof::docs::ResourceDoc::of:: < workers::v1alpha1::worker_route::WorkerRoute
+        > (), koof::docs::ResourceDoc::of:: < cloudflare::v1alpha1::zone::Zone > (),
         koof::docs::ResourceDoc::of:: < zones::v1alpha1::zone_lockdown::ZoneLockdown >
         (), koof::docs::ResourceDoc::of:: < rulesets::v1alpha1::zone_ruleset::Ruleset >
         ()

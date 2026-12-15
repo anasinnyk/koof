@@ -15,6 +15,7 @@
         "clusteraccounts",
         "accountapitokens",
         "iplists",
+        "iplistitems",
         "notificationpolicies",
         "pagesdomains",
         "pagesprojects",
@@ -38,6 +39,7 @@
         "clusteraccounts/status",
         "accountapitokens/status",
         "iplists/status",
+        "iplistitems/status",
         "notificationpolicies/status",
         "pagesdomains/status",
         "pagesprojects/status",
@@ -59,6 +61,7 @@
         "clusteraccounts/finalizers",
         "accountapitokens/finalizers",
         "iplists/finalizers",
+        "iplistitems/finalizers",
         "notificationpolicies/finalizers",
         "pagesdomains/finalizers",
         "pagesprojects/finalizers",
@@ -212,6 +215,7 @@
         "workers.cloudflare.kube.nas1k.dev"
       ],
       "resources": [
+        "workerdomains",
         "workerroutes"
       ],
       "verbs": [
@@ -227,6 +231,7 @@
         "workers.cloudflare.kube.nas1k.dev"
       ],
       "resources": [
+        "workerdomains/status",
         "workerroutes/status"
       ],
       "verbs": [
@@ -240,6 +245,7 @@
         "workers.cloudflare.kube.nas1k.dev"
       ],
       "resources": [
+        "workerdomains/finalizers",
         "workerroutes/finalizers"
       ],
       "verbs": [

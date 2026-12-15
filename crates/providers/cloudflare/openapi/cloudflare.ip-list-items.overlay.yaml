@@ -1,0 +1,88 @@
+overlay: 1.1.0
+info:
+  title: Cloudflare IPListItems
+  version: 0.0.1
+extends: ./cloudflare.yaml
+actions:
+  - target: $.components.schemas
+    update:
+      lists_ip_list_items:
+        type: object
+        properties:
+          items:
+            type: array
+            items:
+              type: object
+              properties:
+                ip:
+                  $ref: '#/components/schemas/lists_item_ip'
+                comment:
+                  $ref: '#/components/schemas/lists_item_comment'
+              required: [ip]
+            x-kube-field:
+              listMapKeys: [ip]
+        required: [items]
+        x-kube-resource:
+          name: ip_list_items
+          apiVersion: cloudflare.kube.nas1k.dev/v1alpha1
+          kind: IPListItems
+
+          test:
+            forProvider:
+              items:
+                - ip: 192.0.2.1
+                  comment: koof e2e
+            update:
+              items:
+                - ip: 192.0.2.1
+                  comment: koof e2e
+                - ip: 198.51.100.0/24
+
+          references:
+            list:
+              from: spec.forProvider.listRef
+              target: ip_list
+
+          credentials:
+            securityScheme: api_token
+            source:
+              type: related
+              via: [list, account]
+
+          fields:
+            mode: all
+
+  - target: $.paths['/accounts/{account_id}/rules/lists/{list_id}/items'].get
+    update:
+      x-kube-operation:
+        resource: ip_list_items
+        lifecycle: observe
+        response:
+          path: result
+          into: items
+        pathParameters:
+          account_id:
+            type: related_identifier
+            via: [list, account]
+            name: external_id
+          list_id:
+            type: related_identifier
+            via: [list]
+            name: external_id
+
+  - target: $.paths['/accounts/{account_id}/rules/lists/{list_id}/items'].put
+    update:
+      x-kube-operation:
+        resource: ip_list_items
+        lifecycle: update
+        request:
+          from: spec.forProvider.items
+        pathParameters:
+          account_id:
+            type: related_identifier
+            via: [list, account]
+            name: external_id
+          list_id:
+            type: related_identifier
+            via: [list]
+            name: external_id

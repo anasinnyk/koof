@@ -9487,6 +9487,78 @@ pub struct CloudflareV1alpha1IpListForProvider {
     pub kind: ListsKind,
     pub name: ListsName,
 }
+///`IpListItemsAtProvider`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct CloudflareV1alpha1IpListItemsAtProvider {
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub items: ::std::vec::Vec<CloudflareV1alpha1IpListItemsAtProviderItemsItem>,
+}
+///`IpListItemsAtProviderItemsItem`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum CloudflareV1alpha1IpListItemsAtProviderItemsItem {
+    Variant0 {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        ip: ListsItemIp,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+    },
+    Variant1 {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        hostname: ListsItemHostname,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+    },
+    Variant2 {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+        redirect: ListsItemRedirect,
+    },
+    Variant3 {
+        asn: ListsItemAsn,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+    },
+}
+///`IpListItemsForProvider`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct CloudflareV1alpha1IpListItemsForProvider {
+    #[serde(default, skip_serializing_if = "::std::vec::Vec::is_empty")]
+    pub items: ::std::vec::Vec<CloudflareV1alpha1IpListItemsForProviderItemsItem>,
+}
+///`IpListItemsForProviderItemsItem`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct CloudflareV1alpha1IpListItemsForProviderItemsItem {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    pub ip: ListsItemIp,
+}
 ///`NotificationPolicyAtProvider`
 #[derive(::schemars::JsonSchema)]
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
@@ -22772,6 +22844,18 @@ impl<'de> ::serde::Deserialize<'de> for ListsAccountId {
             })
     }
 }
+///`ListsApiResponseCollection`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsApiResponseCollection {
+    pub errors: ListsMessages,
+    pub messages: ListsMessages,
+    pub result: ::std::vec::Vec<
+        ::serde_json::Map<::std::string::String, ::serde_json::Value>,
+    >,
+    ///Defines whether the API call was successful. Allowed values: true.
+    pub success: bool,
+}
 ///`ListsApiResponseCommon`
 #[derive(::schemars::JsonSchema)]
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
@@ -22928,6 +23012,432 @@ impl<'de> ::serde::Deserialize<'de> for ListsDescription {
             .map_err(|e: self::error::ConversionError| {
                 <D::Error as ::serde::de::Error>::custom(e.to_string())
             })
+    }
+}
+///`ListsIpListItems`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsIpListItems {
+    pub items: ::std::vec::Vec<ListsIpListItemsItemsItem>,
+}
+///`ListsIpListItemsItemsItem`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsIpListItemsItemsItem {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    pub ip: ListsItemIp,
+}
+///`ListsItem`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum ListsItem {
+    IpFull(ListsListItemIpFull),
+    HostnameFull(ListsListItemHostnameFull),
+    RedirectFull(ListsListItemRedirectFull),
+    AsnFull(ListsListItemAsnFull),
+}
+impl ::std::convert::From<ListsListItemIpFull> for ListsItem {
+    fn from(value: ListsListItemIpFull) -> Self {
+        Self::IpFull(value)
+    }
+}
+impl ::std::convert::From<ListsListItemHostnameFull> for ListsItem {
+    fn from(value: ListsListItemHostnameFull) -> Self {
+        Self::HostnameFull(value)
+    }
+}
+impl ::std::convert::From<ListsListItemRedirectFull> for ListsItem {
+    fn from(value: ListsListItemRedirectFull) -> Self {
+        Self::RedirectFull(value)
+    }
+}
+impl ::std::convert::From<ListsListItemAsnFull> for ListsItem {
+    fn from(value: ListsListItemAsnFull) -> Self {
+        Self::AsnFull(value)
+    }
+}
+///Defines a non-negative 32 bit integer.
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(transparent)]
+pub struct ListsItemAsn(pub i64);
+impl ::std::ops::Deref for ListsItemAsn {
+    type Target = i64;
+    fn deref(&self) -> &i64 {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsItemAsn> for i64 {
+    fn from(value: ListsItemAsn) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<i64> for ListsItemAsn {
+    fn from(value: i64) -> Self {
+        Self(value)
+    }
+}
+impl ::std::fmt::Display for ListsItemAsn {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+impl ::std::str::FromStr for ListsItemAsn {
+    type Err = <i64 as ::std::str::FromStr>::Err;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.parse()?))
+    }
+}
+///`ListsItemBase`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct ListsItemBase {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_on: ::std::option::Option<ListsCreatedOn>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<ListsItemId>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub modified_on: ::std::option::Option<ListsModifiedOn>,
+}
+///Defines an informative summary of the list item.
+#[derive(::schemars::JsonSchema)]
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd
+)]
+#[serde(transparent)]
+pub struct ListsItemComment(pub ::std::string::String);
+impl ::std::ops::Deref for ListsItemComment {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsItemComment> for ::std::string::String {
+    fn from(value: ListsItemComment) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for ListsItemComment {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::fmt::Display for ListsItemComment {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+impl ::std::str::FromStr for ListsItemComment {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+///`ListsItemCommentObject`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct ListsItemCommentObject {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+}
+///Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-).
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsItemHostname {
+    ///Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub exclude_exact_hostname: ::std::option::Option<bool>,
+    pub url_hostname: ::std::string::String,
+}
+///Defines the unique ID of the item in the List.
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
+#[serde(transparent)]
+pub struct ListsItemId(::std::string::String);
+impl ::std::ops::Deref for ListsItemId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsItemId> for ::std::string::String {
+    fn from(value: ListsItemId) -> Self {
+        value.0
+    }
+}
+impl ::std::str::FromStr for ListsItemId {
+    type Err = self::error::ConversionError;
+    fn from_str(
+        value: &str,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value)
+    }
+}
+impl ::std::convert::TryFrom<&str> for ListsItemId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: &str,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        if value.chars().count() > 32usize {
+            return Err("longer than 32 characters".into());
+        }
+        if value.chars().count() < 32usize {
+            return Err("shorter than 32 characters".into());
+        }
+        Ok(Self(value.to_string()))
+    }
+}
+impl ::std::convert::TryFrom<::std::string::String> for ListsItemId {
+    type Error = self::error::ConversionError;
+    fn try_from(
+        value: ::std::string::String,
+    ) -> ::std::result::Result<Self, self::error::ConversionError> {
+        ::std::convert::TryFrom::try_from(value.as_str())
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for ListsItemId {
+    fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
+    where
+        D: ::serde::Deserializer<'de>,
+    {
+        ::std::convert::TryFrom::try_from(
+                ::std::string::String::deserialize(deserializer)?,
+            )
+            .map_err(|e: self::error::ConversionError| {
+                <D::Error as ::serde::de::Error>::custom(e.to_string())
+            })
+    }
+}
+///An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR.
+#[derive(::schemars::JsonSchema)]
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd
+)]
+#[serde(transparent)]
+pub struct ListsItemIp(pub ::std::string::String);
+impl ::std::ops::Deref for ListsItemIp {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsItemIp> for ::std::string::String {
+    fn from(value: ListsItemIp) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for ListsItemIp {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::fmt::Display for ListsItemIp {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+impl ::std::str::FromStr for ListsItemIp {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
+    }
+}
+///The definition of the redirect.
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsItemRedirect {
+    #[serde(default)]
+    pub include_subdomains: bool,
+    #[serde(default)]
+    pub preserve_path_suffix: bool,
+    #[serde(default)]
+    pub preserve_query_string: bool,
+    pub source_url: ::std::string::String,
+    ///Allowed values: 301, 302, 307, 308.
+    #[serde(default = "defaults::default_u64::<i64, 301>")]
+    pub status_code: i64,
+    #[serde(default)]
+    pub subpath_matching: bool,
+    pub target_url: ::std::string::String,
+}
+///`ListsItems`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(transparent)]
+pub struct ListsItems(pub ::std::vec::Vec<ListsItem>);
+impl ::std::ops::Deref for ListsItems {
+    type Target = ::std::vec::Vec<ListsItem>;
+    fn deref(&self) -> &::std::vec::Vec<ListsItem> {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsItems> for ::std::vec::Vec<ListsItem> {
+    fn from(value: ListsItems) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<ListsItem>> for ListsItems {
+    fn from(value: ::std::vec::Vec<ListsItem>) -> Self {
+        Self(value)
+    }
+}
+///`ListsItemsListResponseCollection`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsItemsListResponseCollection {
+    pub errors: ListsMessages,
+    pub messages: ListsMessages,
+    pub result: ::std::vec::Vec<ListsItemsListResponseCollectionResultItem>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub result_info: ::std::option::Option<ListsItemsListResponseCollectionResultInfo>,
+    ///Defines whether the API call was successful. Allowed values: true.
+    pub success: bool,
+}
+///`ListsItemsListResponseCollectionResultInfo`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct ListsItemsListResponseCollectionResultInfo {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub cursors: ::std::option::Option<
+        ListsItemsListResponseCollectionResultInfoCursors,
+    >,
+}
+///`ListsItemsListResponseCollectionResultInfoCursors`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct ListsItemsListResponseCollectionResultInfoCursors {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub after: ::std::option::Option<::std::string::String>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub before: ::std::option::Option<::std::string::String>,
+}
+///`ListsItemsListResponseCollectionResultItem`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum ListsItemsListResponseCollectionResultItem {
+    Variant0 {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        ip: ListsItemIp,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+    },
+    Variant1 {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        hostname: ListsItemHostname,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+    },
+    Variant2 {
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+        redirect: ListsItemRedirect,
+    },
+    Variant3 {
+        asn: ListsItemAsn,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        comment: ::std::option::Option<ListsItemComment>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        created_on: ::std::option::Option<ListsCreatedOn>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        id: ::std::option::Option<ListsItemId>,
+        #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+        modified_on: ::std::option::Option<ListsModifiedOn>,
+    },
+}
+///`ListsItemsUpdateRequestCollection`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(transparent)]
+pub struct ListsItemsUpdateRequestCollection(
+    pub ::std::vec::Vec<ListsItemsUpdateRequestCollectionItem>,
+);
+impl ::std::ops::Deref for ListsItemsUpdateRequestCollection {
+    type Target = ::std::vec::Vec<ListsItemsUpdateRequestCollectionItem>;
+    fn deref(&self) -> &::std::vec::Vec<ListsItemsUpdateRequestCollectionItem> {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsItemsUpdateRequestCollection>
+for ::std::vec::Vec<ListsItemsUpdateRequestCollectionItem> {
+    fn from(value: ListsItemsUpdateRequestCollection) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::vec::Vec<ListsItemsUpdateRequestCollectionItem>>
+for ListsItemsUpdateRequestCollection {
+    fn from(value: ::std::vec::Vec<ListsItemsUpdateRequestCollectionItem>) -> Self {
+        Self(value)
+    }
+}
+///`ListsItemsUpdateRequestCollectionItem`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(untagged)]
+pub enum ListsItemsUpdateRequestCollectionItem {
+    IpComment(ListsListItemIpComment),
+    RedirectComment(ListsListItemRedirectComment),
+    HostnameComment(ListsListItemHostnameComment),
+    AsnComment(ListsListItemAsnComment),
+}
+impl ::std::convert::From<ListsListItemIpComment>
+for ListsItemsUpdateRequestCollectionItem {
+    fn from(value: ListsListItemIpComment) -> Self {
+        Self::IpComment(value)
+    }
+}
+impl ::std::convert::From<ListsListItemRedirectComment>
+for ListsItemsUpdateRequestCollectionItem {
+    fn from(value: ListsListItemRedirectComment) -> Self {
+        Self::RedirectComment(value)
+    }
+}
+impl ::std::convert::From<ListsListItemHostnameComment>
+for ListsItemsUpdateRequestCollectionItem {
+    fn from(value: ListsListItemHostnameComment) -> Self {
+        Self::HostnameComment(value)
+    }
+}
+impl ::std::convert::From<ListsListItemAsnComment>
+for ListsItemsUpdateRequestCollectionItem {
+    fn from(value: ListsListItemAsnComment) -> Self {
+        Self::AsnComment(value)
     }
 }
 ///The type of the list. Each type supports specific list items (IP addresses, ASNs, hostnames or redirects).
@@ -23089,6 +23599,118 @@ impl<'de> ::serde::Deserialize<'de> for ListsListId {
             })
     }
 }
+///`ListsListItemAsnComment`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemAsnComment {
+    pub asn: ListsItemAsn,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+}
+///`ListsListItemAsnFull`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemAsnFull {
+    pub asn: ListsItemAsn,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_on: ::std::option::Option<ListsCreatedOn>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<ListsItemId>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub modified_on: ::std::option::Option<ListsModifiedOn>,
+}
+///`ListsListItemAsnObject`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemAsnObject {
+    pub asn: ListsItemAsn,
+}
+///`ListsListItemHostnameComment`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemHostnameComment {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    pub hostname: ListsItemHostname,
+}
+///`ListsListItemHostnameFull`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemHostnameFull {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_on: ::std::option::Option<ListsCreatedOn>,
+    pub hostname: ListsItemHostname,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<ListsItemId>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub modified_on: ::std::option::Option<ListsModifiedOn>,
+}
+///`ListsListItemHostnameObject`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemHostnameObject {
+    pub hostname: ListsItemHostname,
+}
+///`ListsListItemIpComment`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemIpComment {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    pub ip: ListsItemIp,
+}
+///`ListsListItemIpFull`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemIpFull {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_on: ::std::option::Option<ListsCreatedOn>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<ListsItemId>,
+    pub ip: ListsItemIp,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub modified_on: ::std::option::Option<ListsModifiedOn>,
+}
+///`ListsListItemIpObject`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemIpObject {
+    pub ip: ListsItemIp,
+}
+///`ListsListItemRedirectComment`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemRedirectComment {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    pub redirect: ListsItemRedirect,
+}
+///`ListsListItemRedirectFull`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemRedirectFull {
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub comment: ::std::option::Option<ListsItemComment>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub created_on: ::std::option::Option<ListsCreatedOn>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<ListsItemId>,
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub modified_on: ::std::option::Option<ListsModifiedOn>,
+    pub redirect: ListsItemRedirect,
+}
+///`ListsListItemRedirectObject`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct ListsListItemRedirectObject {
+    pub redirect: ListsItemRedirect,
+}
 ///`ListsListResponseCollection`
 #[derive(::schemars::JsonSchema)]
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
@@ -23099,6 +23721,22 @@ pub struct ListsListResponseCollection {
     ///Defines whether the API call was successful. Allowed values: true.
     pub success: bool,
 }
+///`ListsListsAsyncResponse`
+#[derive(::schemars::JsonSchema)]
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Copy,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd
+)]
+#[serde(deny_unknown_fields)]
+pub enum ListsListsAsyncResponse {}
 ///`ListsMessages`
 #[derive(::schemars::JsonSchema)]
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
@@ -23292,6 +23930,48 @@ impl ::std::str::FromStr for ListsNumReferencingFilters {
     type Err = <f64 as ::std::str::FromStr>::Err;
     fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
         Ok(Self(value.parse()?))
+    }
+}
+///The unique operation ID of the asynchronous action.
+#[derive(::schemars::JsonSchema)]
+#[derive(
+    ::serde::Deserialize,
+    ::serde::Serialize,
+    Clone,
+    Debug,
+    Eq,
+    Hash,
+    Ord,
+    PartialEq,
+    PartialOrd
+)]
+#[serde(transparent)]
+pub struct ListsOperationId(pub ::std::string::String);
+impl ::std::ops::Deref for ListsOperationId {
+    type Target = ::std::string::String;
+    fn deref(&self) -> &::std::string::String {
+        &self.0
+    }
+}
+impl ::std::convert::From<ListsOperationId> for ::std::string::String {
+    fn from(value: ListsOperationId) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<::std::string::String> for ListsOperationId {
+    fn from(value: ::std::string::String) -> Self {
+        Self(value)
+    }
+}
+impl ::std::fmt::Display for ListsOperationId {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        self.0.fmt(f)
+    }
+}
+impl ::std::str::FromStr for ListsOperationId {
+    type Err = ::std::convert::Infallible;
+    fn from_str(value: &str) -> ::std::result::Result<Self, Self::Err> {
+        Ok(Self(value.to_string()))
     }
 }
 ///`LoadBalancerCreateRequest`
@@ -52307,6 +52987,47 @@ impl ::std::convert::TryFrom<::std::string::String> for WorkerDestinationType {
         value.parse()
     }
 }
+///`WorkerDomainCreateRequest`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+#[serde(transparent)]
+pub struct WorkerDomainCreateRequest(pub WorkersDomain);
+impl ::std::ops::Deref for WorkerDomainCreateRequest {
+    type Target = WorkersDomain;
+    fn deref(&self) -> &WorkersDomain {
+        &self.0
+    }
+}
+impl ::std::convert::From<WorkerDomainCreateRequest> for WorkersDomain {
+    fn from(value: WorkerDomainCreateRequest) -> Self {
+        value.0
+    }
+}
+impl ::std::convert::From<WorkersDomain> for WorkerDomainCreateRequest {
+    fn from(value: WorkersDomain) -> Self {
+        Self(value)
+    }
+}
+///`WorkerDomainCreateResponse`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct WorkerDomainCreateResponse {
+    pub errors: WorkersMessages,
+    pub messages: WorkersMessages,
+    pub result: WorkersDomain,
+    ///Whether the API call was successful. Allowed values: true.
+    pub success: bool,
+}
+///`WorkerDomainObserveResponse`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct WorkerDomainObserveResponse {
+    pub errors: WorkersMessages,
+    pub messages: WorkersMessages,
+    pub result: WorkersDomain,
+    ///Whether the API call was successful. Allowed values: true.
+    pub success: bool,
+}
 ///`WorkerRouteCreateResponse`
 #[derive(::schemars::JsonSchema)]
 #[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
@@ -52394,6 +53115,33 @@ pub struct WorkersApiResponseCommonFailureErrorsItem {
 pub struct WorkersApiResponseCommonFailureErrorsItemSource {
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub pointer: ::std::option::Option<::std::string::String>,
+}
+///`WorkersDomain`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct WorkersDomain {
+    ///ID of the TLS certificate issued for the domain.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub cert_id: ::std::option::Option<::uuid::Uuid>,
+    ///Worker environment associated with the domain.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub environment: ::std::option::Option<::std::string::String>,
+    ///Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
+    pub hostname: ::std::string::String,
+    ///Immutable ID of the domain.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<::std::string::String>,
+    ///Take over the hostname when it already has a DNS record or another custom domain. The API rejects a changed service with 409 Conflict without it.
+    #[serde(default = "defaults::default_bool::<true>")]
+    pub override_existing_origin: bool,
+    ///Name of the Worker associated with the domain. Requests to the configured hostname will be routed to this Worker.
+    pub service: ::std::string::String,
+    ///ID of the zone containing the domain hostname.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub zone_id: ::std::option::Option<::std::string::String>,
+    ///Name of the zone containing the domain hostname.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub zone_name: ::std::option::Option<::std::string::String>,
 }
 ///Identifier.
 #[derive(::schemars::JsonSchema)]
@@ -52826,6 +53574,41 @@ pub struct WorkersRoute {
     ///Name of the script to run if the route matches.
     #[serde(skip_serializing_if = "::std::option::Option::is_none")]
     pub script: ::std::option::Option<::std::string::String>,
+}
+///`WorkerDomainAtProvider`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, Default, PartialEq)]
+pub struct WorkersV1alpha1WorkerDomainAtProvider {
+    ///ID of the TLS certificate issued for the domain.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub cert_id: ::std::option::Option<::uuid::Uuid>,
+    ///Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub hostname: ::std::option::Option<::std::string::String>,
+    ///Immutable ID of the domain.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub id: ::std::option::Option<::std::string::String>,
+    ///Name of the Worker associated with the domain. Requests to the configured hostname will be routed to this Worker.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub service: ::std::option::Option<::std::string::String>,
+    ///ID of the zone containing the domain hostname.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub zone_id: ::std::option::Option<::std::string::String>,
+    ///Name of the zone containing the domain hostname.
+    #[serde(skip_serializing_if = "::std::option::Option::is_none")]
+    pub zone_name: ::std::option::Option<::std::string::String>,
+}
+///`WorkerDomainForProvider`
+#[derive(::schemars::JsonSchema)]
+#[derive(::serde::Deserialize, ::serde::Serialize, Clone, Debug, PartialEq)]
+pub struct WorkersV1alpha1WorkerDomainForProvider {
+    ///Hostname of the domain. Can be either the zone apex or a subdomain of the zone. Requests to this hostname will be routed to the configured Worker.
+    pub hostname: ::std::string::String,
+    ///Take over the hostname when it already has a DNS record or another custom domain. The API rejects a changed service with 409 Conflict without it.
+    #[serde(default = "defaults::default_bool::<true>")]
+    pub override_existing_origin: bool,
+    ///Name of the Worker associated with the domain. Requests to the configured hostname will be routed to this Worker.
+    pub service: ::std::string::String,
 }
 ///`WorkerRouteAtProvider`
 #[derive(::schemars::JsonSchema)]
