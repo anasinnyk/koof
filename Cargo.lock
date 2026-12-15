@@ -2547,14 +2547,16 @@ dependencies = [
 
 [[package]]
 name = "roas-overlay"
-version = "0.3.0"
+version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a771389ce6a383ef953337260a0d6be6ad0283511630e2857ddd50bfdc3da1f5"
+checksum = "340afa2f8bbc57a3e051bb5c70654df34f17540d997269c3f6c498f036a4866e"
 dependencies = [
  "enumset",
+ "percent-encoding",
  "serde",
  "serde_json",
  "serde_json_path",
+ "url",
 ]
 
 [[package]]
